@@ -402,9 +402,17 @@ function showCode(code){
   sh.querySelector('#cpCode').onclick=()=>{ (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(()=>toast('Code copied'), ()=>fallbackCopy(code,()=>toast('Code copied'))); };
   sh.querySelector('#offAlerts').onclick=async()=>{ try{ const reg=await navigator.serviceWorker.ready; const sub=await reg.pushManager.getSubscription(); if(sub) await sub.unsubscribe(); }catch(e){} try{localStorage.removeItem('mtm-push')}catch(e){} paintBell(); closeSheet(); toast('Alerts off'); };
 }
-$('#bell').onclick = async () => {
+$('#bell').onclick = () => {
   const saved = (()=>{try{return localStorage.getItem('mtm-push')}catch(e){return null}})();
   if (saved) return showCode(saved);
+  const sh=openSheet(`<h3 class="disp">Job alerts</h3>
+    <p>For the safety of everyone who uses this app, and their data, alerts are only set up for the owner's phone.</p>
+    <p><b>Tip:</b> add a daily reminder to your phone's calendar so you remember to check the app when new jobs arrive at 5pm.</p>
+    <div class="two"><a class="btn" href="daily-reminder.ics" style="text-decoration:none">Add 5pm reminder</a></div>
+    <button class="del" id="ownerAlerts" style="color:var(--line)">I'm the owner: set up alerts on this phone</button>`, ()=>{});
+  sh.querySelector('#ownerAlerts').onclick=()=>{ startAlerts(); };
+};
+async function startAlerts(){
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
     if (/iPhone|iPad/.test(navigator.userAgent) && !isStandalone()) {
       openSheet(`<h3 class="disp">Add the app first</h3><p>iPhones only send alerts to apps on the Home Screen.</p>
@@ -422,7 +430,7 @@ $('#bell').onclick = async () => {
     try { localStorage.setItem('mtm-push', code); } catch(e){}
     paintBell(); showCode(code);
   } catch(e) { toast('Could not turn on alerts'); }
-};
+}
 
 /* ---------- profile render ---------- */
 let headImg = null;

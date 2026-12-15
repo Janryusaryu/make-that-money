@@ -20,6 +20,9 @@ def main():
     if not key or not subs_raw:
         print('Notifications not set up yet, skipping.')
         return 0
+    if os.environ.get('TEST_ALERT'):
+        payload = json.dumps({'title': 'Make That Money', 'body': 'Test alert: job alerts are working on this phone.', 'url': './'})
+        return send(key, subs_raw, payload)
     new = json.load(open(f'{ROOT}/data/new.json')).get('new_london_essex', [])
     if not new:
         print('No new London + Essex jobs today.')
@@ -33,7 +36,10 @@ def main():
     else:
         body = f"{len(found)} new jobs in London + Essex, including {found[0]['title']}"
     payload = json.dumps({'title': 'Make That Money', 'body': body, 'url': './'})
+    return send(key, subs_raw, payload)
 
+
+def send(key, subs_raw, payload):
     subs = json.loads(subs_raw)
     if isinstance(subs, dict):
         subs = [subs]
