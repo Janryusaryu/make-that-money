@@ -36,10 +36,6 @@ SOURCES = [
         'lists': ['https://jobs.thestage.co.uk/auditions',
                   'https://jobs.thestage.co.uk/performers-opportunities'],
         'item': r'^https://jobs\.thestage\.co\.uk/job/\d+/',
-        'rss': ['https://jobs.thestage.co.uk/jobsrss/?sector=auditions',
-                'https://jobs.thestage.co.uk/jobsrss/auditions/',
-                'https://jobs.thestage.co.uk/jobsrss/?keywords=audition',
-                'https://jobs.thestage.co.uk/jobsrss/'],
         'performing_board': True,   # everything here is a performing job
     },
     {
