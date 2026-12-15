@@ -68,6 +68,13 @@ TYPES = {
     'Singing': r'\bsing(er|ers|ing)\b|vocalist',
 }
 PERFORMER = r'audition|casting|open call|call ?out|seeking .{0,30}(dancer|performer|actor|actress|model)|performer|dancer|actor|actress|\bmodels?\b'
+STRONG = (r'audition|casting|open call for (dancers|performers|actors|models)|call ?out for (dancers|performers)|'
+          r'(dancers?|performers?|actors?|actress(es)?|models?|singers?) (wanted|needed|required)|'
+          r'(seeking|looking for|recruiting) .{0,40}(dancers?|performers?|actors?|actress(es)?|models?)|'
+          r'\b(paid|professional) (role|job|contract|engagement)|music video|showreel|self[- ]tape')
+NOT_A_JOB = (r'\b(workshop|class(es)?|jam|jams|funding|funder|grant|bursary|residenc(y|ies)|studio (space|sessions?)|'
+             r'subscription|symposium|course|conference|training programme|webinar|networking|exhibition|'
+             r'commission|volunteers?|internship|mentoring|talk|q&a)\b')
 STAFF = (r'\b(manager|officer|co-?ordinator|administrator|assistant producer|producer|technician|marketing|finance|'
          r'fundrais|trustee|director of|head of|box office|front of house|usher|bar staff|teacher|tutor|lecturer|'
          r'facilitator|stage manager|lighting|sound engineer|wardrobe|costume maker|receptionist)\b')
@@ -154,11 +161,13 @@ def meta(soup, *names):
 
 
 def labelled(text, labels):
-    """Find 'Label: value' on the page, e.g. 'Location: London'."""
+    """Find 'Label: value' on the page, e.g. 'Location: London'.
+    Only short, name-like values count, so sentences are ignored."""
     for lab in labels:
-        m = re.search(rf'\b{lab}\s*[:\-]?\s*\n?\s*([^\n]{{2,80}})', text, re.I)
-        if m:
-            return m.group(1).strip(' :-')
+        for m in re.finditer(rf'(^|\n)\s*{lab}\s*:?\s*\n?\s*([^\n]{{2,70}})', text, re.I):
+            v = m.group(2).strip(' :-,.')
+            if 2 <= len(v) <= 60 and len(v.split()) <= 8 and v[0].isalnum() and not re.search(r'[?!]|\b(we|you|will|please|our)\b', v, re.I):
+                return v
     return ''
 
 
@@ -220,8 +229,12 @@ def read_advert(url, source, today):
         return None
     for t in soup(['script', 'style', 'noscript', 'nav', 'footer', 'header', 'form']):
         t.decompose()
-    title = meta(soup, 'og:title') or (soup.h1.get_text(' ', strip=True) if soup.h1 else '')
-    title = re.sub(r'\s*[|\-–]\s*(The Stage|The Place|One Dance UK|Arts Jobs).*$', '', title, flags=re.I).strip()
+    h1 = soup.h1.get_text(' ', strip=True) if soup.h1 else ''
+    title = meta(soup, 'og:title')
+    site = meta(soup, 'og:site_name')
+    if not title or (site and title.strip().lower() == site.strip().lower()) or len(title) < 6:
+        title = h1 or title
+    title = re.sub(r'\s*[|\-–]\s*(The Stage|The Place|One Dance UK|Arts Jobs|Job)\b.*$', '', title, flags=re.I).strip()
     main = soup.find('main') or soup.find('article') or soup.body or soup
     text = main.get_text('\n', strip=True)
     t = low(f'{title}\n{text}')
@@ -237,8 +250,10 @@ def assess(ad, source, today):
     title_l = low(ad['title'])
     if find(NEVER_SHOW, t):
         return None, 'not suitable'
-    if not source['performing_board'] and not find(PERFORMER, t):
+    if not source['performing_board'] and not (find(STRONG, t) and find(PERFORMER, t)):
         return None, 'not a performing job'
+    if find(NOT_A_JOB, title_l) and not find(r'audition|casting', title_l):
+        return None, 'not a job (class, funding or event)'
     if find(STAFF, title_l) and not find(r'audition|casting|dancer|performer|actor|actress|model', title_l):
         return None, 'staff role'
     if find(MALE_ONLY, t) and not find(r'\bfemale|women|all genders|any gender', t):
@@ -297,7 +312,11 @@ def main():
             soup = get(page)
             if not soup:
                 continue
-            for a in soup.find_all('a', href=True):
+            anchors = soup.find_all('a', href=True)
+            print(f'  list page: {page} title={soup.title.string.strip()[:60] if soup.title and soup.title.string else "?"} links={len(anchors)}')
+            if src['name'] == 'The Stage Jobs':
+                print('  sample links:', [urljoin(page, a['href']) for a in anchors if '/job' in a['href']][:5])
+            for a in anchors:
                 href = urljoin(page, a['href']).split('#')[0]
                 if re.match(src['item'], href) and href not in links:
                     links.append(href)
