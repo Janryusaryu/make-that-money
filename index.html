@@ -108,6 +108,48 @@ nav button.on{color:var(--white)}
 .sheet .hint{font-size:12px;color:var(--soft);margin-top:6px}
 .qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 
+
+/* jobs */
+.bell{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--line);position:relative}
+.bell svg{width:26px;height:26px}
+.bell.on{color:var(--bulb)}
+.bell.on::after{content:'';position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--bulb)}
+.logo{margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 1 0;border:1.5px solid var(--soft);border-radius:12px;padding:9px 4px;font-weight:600;font-size:14px;white-space:nowrap}
+.tabs button.on{background:var(--red);border-color:var(--red)}
+.tabs button span{opacity:.7;font-weight:500;margin-left:4px}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;padding-bottom:2px}
+.filters button{flex:none;border:1px solid #3a2226;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--line)}
+.filters button.on{background:#fff;color:var(--ink);border-color:#fff}
+.upd{font-size:12px;color:var(--soft);margin:2px 0 12px}
+.job{background:#fff;color:var(--ink);border-radius:18px;padding:16px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;border:1.5px solid transparent;line-height:1.35}
+.tag.a16{background:var(--red);color:#fff}
+.tag.a18{border-color:var(--red);color:var(--red)}
+.tag.ack{background:#EEE8E9;color:#4A3538}
+.tag.new{background:#F9DFE2;color:#7A0F1D;font-weight:600}
+.tag.unp{background:#EEE8E9;color:#4A3538;font-weight:600}
+.job h2{font-size:19px;line-height:1.25;margin-bottom:4px}
+.job p{font-size:14px;color:var(--muted)}
+.warn{background:#FFF1DD;color:#5a3500;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px;display:flex;gap:8px}
+.warn svg{flex:none;width:18px;height:18px;margin-top:1px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts a{flex:1;background:var(--red);color:#fff;border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:600}
+.heart{flex:none;width:48px;border:1.5px solid #E2CFD0;border-radius:12px;display:grid;place-items:center;color:var(--red)}
+.heart svg{width:22px;height:22px}
+.heart.on svg{fill:var(--red)}
+.src{font-size:12px;color:#8a7275;margin-top:8px}
+.empty{border:1.5px dashed #3a2226;border-radius:18px;padding:22px 18px;text-align:center;color:var(--line);margin-bottom:12px}
+.empty h2{font-size:26px;color:#fff;margin-bottom:4px}
+.about{background:var(--deep);border-radius:18px;padding:18px;margin-top:26px;font-size:15px}
+.about h2{font-size:28px;margin-bottom:6px}
+.about p{margin-top:8px;color:#F3E4E6}
+.code{background:#fff;color:var(--ink);border-radius:10px;padding:10px;font-size:11px;word-break:break-all;max-height:110px;overflow:auto;margin-top:8px;font-family:ui-monospace,monospace}
+.sheet p{color:#F3E4E6;font-size:15px;margin-top:6px}
+.sheet ol{margin:8px 0 0 20px;color:#F3E4E6;font-size:15px}
+
 /* toast + preview */
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%) translateY(20px);background:#fff;color:var(--ink);
   font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;opacity:0;transition:.2s;z-index:20;pointer-events:none;white-space:nowrap}
@@ -123,12 +165,21 @@ nav button.on{color:var(--white)}
 
 <!-- HOME -->
 <section class="screen" id="s-home">
-  <div class="hd"><h1 class="disp">Make That Money</h1></div>
-  <div class="logo" id="logo"></div>
-  <div class="soon">
-    <h2 class="disp">Auditions coming soon</h2>
-    <p>New London, Essex and UK jobs will show here each day.</p>
+  <div class="hd"><h1 class="disp">Make That Money</h1>
+    <button class="bell" id="bell" aria-label="Job alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   </div>
+  <div class="logo" id="logo"></div>
+  <div class="tabs" id="regions" role="tablist"></div>
+  <div class="filters" id="types"></div>
+  <p class="upd" id="updated"></p>
+  <div id="jobs"></div>
+  <section class="about">
+    <h2 class="disp">About this app</h2>
+    <p>Make That Money is a personal project, made for a family member who dances. Anyone is welcome to use it.</p>
+    <p>Every day at 5pm it looks for new dance, acting, theatre, music video and modelling jobs on trusted UK sites. Jobs in London and Essex come first.</p>
+    <p>Your profile and CV stay on your own phone. They are never uploaded.</p>
+    <p><b>Stay safe:</b> always read the advert on the original site, and never pay to audition.</p>
+  </section>
 </section>
 
 <!-- GOOD TO CHECK -->
@@ -145,10 +196,7 @@ nav button.on{color:var(--white)}
 <!-- SAVED -->
 <section class="screen" id="s-saved">
   <div class="hd"><h1 class="disp">Saved</h1></div>
-  <div class="soon">
-    <h2 class="disp">Nothing saved yet</h2>
-    <p>Once the jobs list is ready, tap the heart on a job to keep it here.</p>
-  </div>
+  <div id="savedList"></div>
 </section>
 
 <!-- PROFILE -->
@@ -222,7 +270,8 @@ const SITES = [
   {name:'Mandy', url:'https://www.mandy.com/uk/jobs/dancers', note:'Dance and acting. Free to join, most applying is paid. Under 18s use Mandy Kids'},
   {name:'Spotlight', url:'https://www.spotlight.com', note:'Main UK casting site. Under 18s need an agent'},
   {name:'StarNow', url:'https://www.starnow.com', note:'Extras, adverts and more', age:'18+'},
-  {name:'Backstage UK', url:'https://www.backstage.com/uk/', note:'UK castings. Membership needed to apply'}
+  {name:'Backstage UK', url:'https://www.backstage.com/uk/', note:'UK castings. Membership needed to apply'},
+  {name:'Open Auditions UK', url:'https://www.openauditions.uk', note:'Free open calls by email. Sign up to get them'}
 ];
 
 /* ---------- helpers ---------- */
@@ -271,6 +320,107 @@ if(document.fonts&&document.fonts.load){ Promise.all([document.fonts.load("400 5
 $('#sites').innerHTML = SITES.map(s => `<a class="site" href="${s.url}" target="_blank" rel="noopener">
   <div class="t"><b>${esc(s.name)}${s.age?`<span class="age">${s.age}</span>`:''}</b><p>${esc(s.note)}</p></div>${ICON.out}</a>`).join('');
 
+/* ---------- jobs ---------- */
+const VAPID_PUBLIC = 'BMFMRpw4WzyoAWXD98qqkHSB_4v5sL41AG2l6zTfiKTTfH51jX4Fnp932DnQYN8u--cjgfLaszNZ4c7R1kVOZsc';
+const REGIONS = [{id:'london-essex', label:'London + Essex'}, {id:'uk', label:'Rest of UK'}, {id:'all', label:'All UK'}];
+const TYPE_LIST = ['All','Dance','Acting','Theatre','Music video','Modelling','Singing'];
+let JOBS = [], UPDATED = '';
+let region = 'london-essex', jtype = 'All';
+const SKEY = 'mtm-saved-v1';
+let SAVED; try { SAVED = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch(e) { SAVED = {}; }
+const saveSaved = () => { try { localStorage.setItem(SKEY, JSON.stringify(SAVED)); } catch(e){} };
+const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>';
+
+function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function niceDate(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+function daysLeft(iso){ const [y,m,d]=iso.split('-').map(Number); const t=new Date(); t.setHours(0,0,0,0); return Math.round((new Date(y,m-1,d)-t)/864e5); }
+function safeUrl(u){ return /^https:\/\//i.test(u) ? u : '#'; }
+
+function jobCard(j){
+  const age = j.age==='16+' ? '<span class="tag a16">16+</span>' : j.age==='18+' ? '<span class="tag a18">18+</span>' : '<span class="tag ack">Check age</span>';
+  const isNew = j.found === todayISO() || (UPDATED && j.found === UPDATED.slice(0,10));
+  let close = '';
+  if (j.closing){ const n=daysLeft(j.closing); close = n===0 ? 'Closes today' : n===1 ? 'Closes tomorrow' : n<=7 ? `Closes in ${n} days` : `Closes ${niceDate(j.closing)}`; }
+  else close = 'No closing date given';
+  const line1 = [j.company, j.place].filter(Boolean).map(esc).join(' · ');
+  const line2 = [j.pay && j.pay!=='Unpaid' ? esc(j.pay) : '', close].filter(Boolean).join(' · ');
+  const flags = (j.flags||[]).length ? `<div class="warn">${WARN}<span><b>Check carefully:</b> ${j.flags.map(esc).join(', ')}.</span></div>` : '';
+  return `<article class="job">
+    <div class="tags">${age}${isNew?'<span class="tag new">New today</span>':''}${j.pay==='Unpaid'?'<span class="tag unp">Unpaid</span>':''}</div>
+    <h2>${esc(j.title)}</h2>
+    ${line1?`<p>${line1}</p>`:''}<p>${line2}</p>${flags}
+    <div class="acts"><a href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">View and apply</a>
+      <button class="heart${SAVED[j.id]?' on':''}" data-fav="${esc(j.id)}" aria-label="Save job">${HEART}</button></div>
+    <div class="src">From ${esc(j.source)} · ${esc((j.types||[]).join(', '))}</div>
+  </article>`;
+}
+
+function renderJobs(){
+  const count = id => JOBS.filter(j => id==='all' || j.region===id).length;
+  $('#regions').innerHTML = REGIONS.map(r=>`<button class="${r.id===region?'on':''}" data-region="${r.id}">${r.label}<span>${JOBS.length?count(r.id):''}</span></button>`).join('');
+  $('#types').innerHTML = TYPE_LIST.map(t=>`<button class="${t===jtype?'on':''}" data-type="${t}">${t}</button>`).join('');
+  $('#updated').textContent = UPDATED ? 'Last checked ' + new Date(UPDATED).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + '. New jobs arrive daily at 5pm.' : 'New jobs arrive daily at 5pm.';
+  const list = JOBS.filter(j => (region==='all' || j.region===region) && (jtype==='All' || (j.types||[]).includes(jtype)));
+  $('#jobs').innerHTML = list.length ? list.map(jobCard).join('') :
+    `<div class="empty"><h2 class="disp">${JOBS.length ? 'Nothing here yet' : 'First search coming soon'}</h2><p>${JOBS.length ? 'Try another area or type, or check back after 5pm.' : 'Jobs will show here after the next 5pm search.'}</p></div>`;
+}
+function renderSaved(){
+  const list = Object.values(SAVED).sort((a,b)=>(a.closing||'9')<(b.closing||'9')?-1:1);
+  $('#savedList').innerHTML = list.length ? list.map(jobCard).join('') : `<div class="empty"><h2 class="disp">Nothing saved yet</h2><p>Tap the heart on a job to keep it here.</p></div>`;
+}
+function loadJobs(){
+  fetch('data/jobs.json', {cache:'no-cache'}).then(r=>r.json()).then(d=>{
+    const t=todayISO();
+    JOBS = (d.jobs||[]).filter(j => !j.closing || j.closing >= t); UPDATED = d.updated||'';
+    renderJobs();
+  }).catch(()=>renderJobs());
+}
+document.addEventListener('click', e=>{
+  const r=e.target.closest('[data-region]'); if(r){ region=r.dataset.region; renderJobs(); return; }
+  const ty=e.target.closest('[data-type]'); if(ty){ jtype=ty.dataset.type; renderJobs(); return; }
+  const h=e.target.closest("[data-fav]");
+  if(h){ const id=h.dataset.fav; if(SAVED[id]){ delete SAVED[id]; toast('Removed from Saved'); } else { const j=JOBS.find(x=>x.id===id); if(j){ SAVED[id]=j; toast('Saved'); } }
+    saveSaved(); renderJobs(); renderSaved(); }
+});
+
+/* ---------- job alerts ---------- */
+function b64ToBytes(b){ const p='='.repeat((4-b.length%4)%4); const s=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(s,c=>c.charCodeAt(0)); }
+const isStandalone = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+function alertsOn(){ try { return !!localStorage.getItem('mtm-push'); } catch(e){ return false; } }
+function paintBell(){ $('#bell').classList.toggle('on', alertsOn()); }
+function showCode(code){
+  const sh=openSheet(`<h3 class="disp">Alerts are on</h3>
+    <p>You'll get a message when new London and Essex jobs come in at 5pm.</p>
+    <p><b>One last step:</b> copy this code and send it to the person who set up the app. They add it once, and then the alerts start.</p>
+    <div class="code">${esc(code)}</div>
+    <div class="two"><button class="btn" id="cpCode">Copy code</button></div>
+    <button class="del" id="offAlerts" style="color:var(--line)">Turn alerts off</button>`, ()=>{});
+  sh.querySelector('#cpCode').onclick=()=>{ (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(()=>toast('Code copied'), ()=>fallbackCopy(code,()=>toast('Code copied'))); };
+  sh.querySelector('#offAlerts').onclick=async()=>{ try{ const reg=await navigator.serviceWorker.ready; const sub=await reg.pushManager.getSubscription(); if(sub) await sub.unsubscribe(); }catch(e){} try{localStorage.removeItem('mtm-push')}catch(e){} paintBell(); closeSheet(); toast('Alerts off'); };
+}
+$('#bell').onclick = async () => {
+  const saved = (()=>{try{return localStorage.getItem('mtm-push')}catch(e){return null}})();
+  if (saved) return showCode(saved);
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    if (/iPhone|iPad/.test(navigator.userAgent) && !isStandalone()) {
+      openSheet(`<h3 class="disp">Add the app first</h3><p>iPhones only send alerts to apps on the Home Screen.</p>
+        <ol><li>Tap the Share button in Safari</li><li>Tap <b>Add to Home Screen</b></li><li>Open the app from its new icon and tap the bell again</li></ol>
+        <div class="two"><button class="btn" data-cancel>Got it</button></div>`, ()=>{});
+    } else toast('This phone can\'t get alerts');
+    return;
+  }
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast('Alerts not allowed'); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(VAPID_PUBLIC)});
+    const code = JSON.stringify(sub);
+    try { localStorage.setItem('mtm-push', code); } catch(e){}
+    paintBell(); showCode(code);
+  } catch(e) { toast('Could not turn on alerts'); }
+};
+
 /* ---------- profile render ---------- */
 let headImg = null;
 function loadHead(){ headImg=null; if(!P.headshot) return; const i=new Image(); i.onload=()=>{headImg=i}; i.src=P.headshot; }
@@ -305,7 +455,7 @@ function go(id){
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
-go((()=>{try{return sessionStorage.getItem('tab')}catch(e){}})() || 'profile');
+go((()=>{try{return sessionStorage.getItem('tab')}catch(e){}})() || 'home');
 
 /* ---------- sheet ---------- */
 function openSheet(html, onSave){
@@ -490,7 +640,7 @@ $('#restoreFile').onchange=e=>{
 };
 
 /* ---------- start ---------- */
-loadHead(); render();
+loadHead(); render(); loadJobs(); renderSaved(); paintBell();
 if(document.fonts){ document.fonts.load("400 40px 'Bebas Neue'"); document.fonts.load("400 20px Inter"); document.fonts.load("600 20px Inter"); }
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
