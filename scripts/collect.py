@@ -85,7 +85,7 @@ STAFF = (r'\b(manager|officer|co-?ordinator|administrator|assistant producer|pro
          r'fundrais|trustee|director of|head of|box office|front of house|usher|bar staff|teacher|tutor|lecturer|'
          r'facilitator|stage manager|lighting|sound engineer|wardrobe|costume maker|receptionist|crew|accountant|'
          r'course leader|armoury|construction|scenic|carpenter|electrician|rigger|wigs|hair|make-?up|dresser|'
-         r'chaperone|driver|cleaner|chef|cook|host|sales|recruiter|engineer)\b')
+         r'chaperone|driver|cleaner|chef|cook|host|sales|recruiter|engineer|director|trustee|specialist|practitioner)\b')
 
 LONDON = (r'\blondon\b|camden|hackney|islington|westminster|lambeth|southwark|greenwich|lewisham|croydon|ealing|'
           r'brent|haringey|newham|tower hamlets|wandsworth|hammersmith|kensington|chelsea|barnet|bromley|bexley|'
@@ -236,12 +236,13 @@ def pay_label(text):
     return ''
 
 
-def region_of(where, text):
+def region_of(where, text, title=''):
     hay = f'{where}\n{text}'
     if find(LONDON, where) or find(ESSEX, where):
         return 'london-essex'
-    vague = not where or find(r'various|nationwide|tbc|multiple|several', where)
-    if find(ABROAD, where) or (find(ABROAD, text) and (vague or not find(UK, where))):
+    if find(ABROAD, where):
+        return 'abroad'
+    if find(ABROAD, text) and not find(LONDON + '|' + ESSEX + '|' + UK, text):
         return 'abroad'
     if find(LONDON, hay) or find(ESSEX, hay):
         return 'london-essex'
@@ -260,12 +261,18 @@ def read_advert(url, source, today):
     if not title or (site and title.strip().lower() == site.strip().lower()) or len(title) < 6:
         title = h1 or title
     title = re.sub(r'\s*[|\-–]\s*(The Stage|The Place|One Dance UK|Arts Jobs|Job)\b.*$', '', title, flags=re.I).strip()
+    company_hint = place_hint = ''
+    if 'thestage.co.uk' in url and ' - ' in title:
+        parts = [p.strip() for p in title.split(' - ')]
+        title = parts[0]
+        if len(parts) >= 2: company_hint = parts[1]
+        if len(parts) >= 3: place_hint = parts[-1]
     main = soup.find('main') or soup.find('article') or soup.body or soup
     text = main.get_text('\n', strip=True)
     t = low(f'{title}\n{text}')
 
-    company = labelled(text, ['Recruiter', 'Employer', 'Company', 'Organisation', 'Organization', 'Advertiser', 'Posted by'])
-    where = labelled(text, ['Location', 'Where', 'Venue', 'Region', 'Based in'])
+    company = company_hint or labelled(text, ['Recruiter', 'Employer', 'Company', 'Organisation', 'Organization', 'Advertiser', 'Posted by'])
+    where = place_hint or labelled(text, ['Location', 'Where', 'Venue', 'Region', 'Based in'])
     return {'title': title[:140], 'company': company[:80], 'where': where[:80], 'text': t, 'url': url}
 
 
@@ -281,7 +288,7 @@ def assess(ad, source, today):
             return None, 'not a performing job'
     elif not (find(STRONG, t) and find(PERFORMER, t)):
         return None, 'not a performing job'
-    if find(NOT_A_JOB, title_l) and not find(r'audition|casting', title_l):
+    if find(NOT_A_JOB, title_l) and not find(r'open audition|auditions? for|casting (for|call)', title_l):
         return None, 'not a job (class, funding or event)'
     if find(STAFF, title_l) and not find(r'audition|casting|dancer|performer|actor|actress|model', title_l):
         return None, 'staff role'
@@ -290,6 +297,8 @@ def assess(ad, source, today):
     age = age_badge(t)
     if age == 'too young':
         return None, 'for under 16s'
+    if find(ABROAD, title_l):
+        return None, 'abroad'
     region = region_of(low(ad['where']), t)
     if region == 'abroad':
         return None, 'abroad'
