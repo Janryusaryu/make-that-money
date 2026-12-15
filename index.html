@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make That Money</title>
+<meta name="claude:search" content="A dark red phone app for a performer to keep a profile and CV: headshot, role badges, about, training, experience, showreel and contact boxes with copy buttons, plus PDF and PNG CV export. Also lists casting sites that need a login. Theatre marquee style with light bulbs.">
+<meta name="theme-color" content="#120809">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Make That Money">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/BebasNeue-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(fonts/BebasNeue-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fonts/Inter.woff2) format('woff2')}
+:root{
+  --bg:#120809; --deep:#3A1219; --red:#9B1526; --white:#FFFFFF; --bulb:#FFD9A8;
+  --ink:#1C0D0F; --muted:#6A5255; --line:#CDB5B8; --soft:#A98B8E;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.4}
+body{min-height:100dvh;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit}
+.disp{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.04em}
+
+/* layout */
+main{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 96px)}
+.screen{display:none}.screen.on{display:block}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;min-height:48px}
+.hd h1{font-size:40px;line-height:1}
+.star{width:26px;height:26px;color:var(--bulb)}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(18,8,9,.96);border-top:1px solid #2a1418;
+  padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);display:flex;justify-content:center;z-index:5;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+nav .in{display:flex;justify-content:space-around;width:100%;max-width:480px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--soft);font-size:11px;font-weight:600;padding:4px 10px;min-width:64px}
+nav button svg{width:26px;height:26px}
+nav button.on{color:var(--white)}
+
+/* logo */
+.logo{position:relative;border-radius:20px;background:var(--red);aspect-ratio:520/320;width:100%;overflow:hidden}
+.logo svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* profile */
+.shot{position:relative;width:100%;aspect-ratio:2/3;border-radius:18px;border:3px solid var(--red);background:var(--deep);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#FFD9DE;font-weight:500}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0d0607}
+.shot .chg{position:absolute;right:10px;bottom:10px;background:rgba(18,8,9,.8);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.shot.empty{aspect-ratio:4/3}
+.name{font-size:36px;line-height:1.05;margin:16px 0 8px;display:flex;align-items:center;gap:10px;text-align:left;width:100%}
+.name small{font-family:Inter;font-size:12px;letter-spacing:0;color:var(--soft);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{background:var(--red);border-radius:8px;padding:5px 11px;font-size:13px;font-weight:600;line-height:1.3;color:#fff;border:1.5px solid var(--red)}
+.chip.add{background:none;border:1.5px dashed var(--line)}
+.chip.stat{background:var(--deep);border-color:var(--deep)}
+.rows{margin-top:14px}
+.row{background:#fff;color:var(--ink);border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left}
+.row .t{flex:1;min-width:0}
+.row b{font-weight:700;font-size:16px;display:block}
+.row p{font-size:13px;color:var(--muted);margin-top:1px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:pre-line}
+.row p.ph{font-style:italic;opacity:.8}
+.cp{flex:none;background:var(--red);color:#fff;border-radius:10px;width:42px;height:42px;display:grid;place-items:center}
+.cp svg{width:20px;height:20px}
+.cp.done{background:#1f7a45}
+.two{display:flex;gap:10px;margin-top:10px}
+.btn{flex:1;text-align:center;padding:13px 12px 11px;border-radius:12px;background:var(--red);font-family:'Bebas Neue';font-size:23px;letter-spacing:.06em;border:1.5px solid var(--red);color:#fff}
+.btn.ln{background:none;border-color:var(--line)}
+.btn:disabled{opacity:.5}
+.small{display:flex;gap:10px;margin-top:22px}
+.small button{flex:1;border:1px solid #3a2226;border-radius:10px;padding:10px;font-size:13px;font-weight:600;color:var(--line)}
+.tip{font-size:12px;color:var(--soft);text-align:center;margin-top:10px}
+
+/* good to check */
+.note{background:var(--deep);border-radius:18px;padding:16px;display:flex;gap:12px;font-size:16px;margin-bottom:14px}
+.note svg{flex:none;width:24px;height:24px;margin-top:2px}
+.site{background:#fff;color:var(--ink);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;text-decoration:none}
+.site .t{flex:1}
+.site b{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.site p{font-size:14px;color:var(--muted);margin-top:2px}
+.site svg{flex:none;width:24px;height:24px;color:var(--red)}
+.age{font-size:12px;font-weight:700;border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:1px 6px}
+.age.f{background:var(--red);color:#fff}
+.foot{font-size:12px;color:var(--soft);margin-top:12px;text-align:center}
+
+/* placeholders */
+.soon{border:1.5px dashed #3a2226;border-radius:18px;padding:26px 20px;text-align:center;color:var(--line);margin-top:16px}
+.soon h2{font-size:28px;color:#fff;margin-bottom:6px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#1d0d10;border-radius:22px 22px 0 0;padding:18px 20px calc(env(safe-area-inset-bottom) + 18px);
+  transform:translateY(105%);transition:transform .25s ease;max-width:480px;margin:0 auto;max-height:88dvh;overflow:auto}
+.sheet.on{transform:none}
+.sheet h3{font-size:30px;margin-bottom:10px}
+.sheet label{display:block;font-size:13px;font-weight:600;color:var(--line);margin:10px 0 4px}
+.sheet input,.sheet textarea{width:100%;background:#fff;color:var(--ink);border:0;border-radius:12px;padding:12px;font-size:16px}
+.sheet textarea{min-height:180px;resize:vertical;line-height:1.45}
+.sheet .two{margin-top:16px}
+.sheet .del{margin-top:10px;width:100%;padding:10px;color:#ff9aa7;font-weight:600;font-size:14px}
+.sheet .hint{font-size:12px;color:var(--soft);margin-top:6px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* toast + preview */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%) translateY(20px);background:#fff;color:var(--ink);
+  font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;opacity:0;transition:.2s;z-index:20;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.pv{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+.pv.on{display:flex}
+.pv img{max-width:100%;max-height:75dvh;border-radius:6px}
+.pv p{font-size:14px;color:var(--line);text-align:center}
+</style>
+</head>
+<body>
+<main>
+
+<!-- HOME -->
+<section class="screen" id="s-home">
+  <div class="hd"><h1 class="disp">Make That Money</h1></div>
+  <div class="logo" id="logo"></div>
+  <div class="soon">
+    <h2 class="disp">Auditions coming soon</h2>
+    <p>New London, Essex and UK jobs will show here each day.</p>
+  </div>
+</section>
+
+<!-- GOOD TO CHECK -->
+<section class="screen" id="s-check">
+  <div class="hd"><h1 class="disp">Good to check</h1></div>
+  <div class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span>These sites need a login, so we can't show their jobs here. Sign in and have a look yourself.</span>
+  </div>
+  <div id="sites"></div>
+  <p class="foot">Prices and rules change, so check each site before you pay for anything.</p>
+</section>
+
+<!-- SAVED -->
+<section class="screen" id="s-saved">
+  <div class="hd"><h1 class="disp">Saved</h1></div>
+  <div class="soon">
+    <h2 class="disp">Nothing saved yet</h2>
+    <p>Once the jobs list is ready, tap the heart on a job to keep it here.</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="screen" id="s-profile">
+  <div class="hd"><h1 class="disp">My profile</h1>
+    <svg class="star" viewBox="0 0 26 26"><polygon fill="currentColor" points="13,1 15.2,10.8 25,13 15.2,15.2 13,25 10.8,15.2 1,13 10.8,10.8"/></svg>
+  </div>
+  <button class="shot empty" id="shot" aria-label="Add or change headshot"></button>
+  <input type="file" id="file" accept="image/*" hidden>
+  <button class="name disp" id="name"></button>
+  <div class="chips" id="stats"></div>
+  <div class="chips" id="badges"></div>
+  <div class="rows" id="rows"></div>
+  <div class="two">
+    <button class="btn" id="pdf">Save PDF</button>
+    <button class="btn ln" id="png">Save PNG</button>
+  </div>
+  <p class="tip">Tap any box to edit it. Everything stays on this phone.</p>
+  <div class="small">
+    <button id="backup">Back up profile</button>
+    <button id="restore">Restore backup</button>
+  </div>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+</section>
+
+</main>
+
+<nav><div class="in">
+  <button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+  <button data-go="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg>To check</button>
+  <button data-go="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</button>
+  <button data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</button>
+</div></nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<div class="pv" id="pv"><img id="pvImg" alt="Your CV"><p>Press and hold the picture, then tap Save to Photos.</p><button class="btn ln" id="pvClose" style="flex:none;width:200px">Close</button></div>
+
+<script src="jspdf.min.js" defer></script>
+<script>
+'use strict';
+/* ---------- icons ---------- */
+const ICON = {
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  cam:'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h2l2-3h6l2 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'
+};
+
+/* ---------- data ---------- */
+const KEY = 'mtm-profile-v1';
+const SECTIONS = [
+  {id:'about',      title:'About',            ph:'A few lines about you as a performer.'},
+  {id:'training',   title:'Training',         ph:'Schools, classes and styles.'},
+  {id:'experience', title:'Experience',       ph:'Shows, videos and roles. One per line.'},
+  {id:'showreel',   title:'Showreel',    ph:'Paste your showreel or portfolio link.'},
+  {id:'contact',    title:'Contact',          ph:'Email and phone number.'}
+];
+const BLANK = {name:'', age:'', height:'', location:'', badges:['Dancer'], about:'', training:'', experience:'', showreel:'', contact:'', headshot:''};
+let P;
+try { P = Object.assign({}, BLANK, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { P = Object.assign({}, BLANK); }
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(P)); }
+  catch(e){ toast('Phone storage is full. Try a smaller photo.'); }
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+const SITES = [
+  {name:'Mandy', url:'https://www.mandy.com/uk/jobs/dancers', note:'Dance and acting. Free to join, most applying is paid. Under 18s use Mandy Kids'},
+  {name:'Spotlight', url:'https://www.spotlight.com', note:'Main UK casting site. Under 18s need an agent'},
+  {name:'StarNow', url:'https://www.starnow.com', note:'Extras, adverts and more', age:'18+'},
+  {name:'Backstage UK', url:'https://www.backstage.com/uk/', note:'UK castings. Membership needed to apply'}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1800); }
+
+/* ---------- logo ---------- */
+function star(cx,cy,r,fill,k=.25){let p=[];for(let i=0;i<8;i++){const a=Math.PI/4*i-Math.PI/2,rr=i%2?r*k:r;p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1));}return `<polygon points="${p.join(' ')}" fill="${fill}"/>`;}
+function bulbs(w,h,inset,gap,r){let o='';const L=w-2*inset,H=h-2*inset,nx=Math.round(L/gap),ny=Math.round(H/gap),pts=[];
+  for(let i=0;i<nx;i++){pts.push([inset+i*L/nx,inset],[w-inset-i*L/nx,h-inset]);}
+  for(let i=0;i<ny;i++){pts.push([w-inset,inset+i*H/ny],[inset,h-inset-i*H/ny]);}
+  pts.forEach(([x,y],i)=>{o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r*2.2}" fill="#FFD9A8" opacity=".35"/><circle class="b" style="animation-delay:${(i%3)*.4}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#FFF3E6"/>`;});
+  return o;}
+function logoSVG(){const W=520,H=320;return `<svg viewBox="0 0 ${W} ${H}"><style>@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}.b{animation:tw 1.2s infinite}</style>${bulbs(W,H,26,30,5.5)}
+<text class="fit" data-font="400 58px 'Bebas Neue'" y="118" font-family="Bebas Neue" font-size="58" fill="#FFD9DE" x="${W/2}" text-anchor="middle">MAKE THAT</text>
+<text class="fit main" data-font="400 124px 'Bebas Neue'" y="218" font-family="Bebas Neue" font-size="124" fill="#fff" x="${W/2}" text-anchor="middle">MONEY</text>
+${star(76,160,18,'#FFD9A8')}${star(444,160,18,'#FFD9A8')}
+<text class="fit" data-font="600 16px Inter" y="258" font-family="Inter" font-weight="600" font-size="16" fill="#FFD9DE" x="${W/2}" text-anchor="middle">TONIGHT · YOUR SHOW</text></svg>`;}
+$('#logo').innerHTML = logoSVG();
+/* Line up the logo: every line's ink runs edge to edge with MONEY's */
+function fitLogo(){
+  const ctx=document.createElement('canvas').getContext('2d');
+  const lines=[...document.querySelectorAll('#logo text.fit')];
+  const ink=(el)=>{ ctx.font=el.dataset.font; return [...el.textContent].map(ch=>{
+    if(ch===' ') return {ch, sp:true};
+    const m=ctx.measureText(ch); return {ch, l:m.actualBoundingBoxLeft, r:m.actualBoundingBoxRight};
+  }); };
+  // place glyphs so inks are evenly spaced between L and R; a space counts as one extra gap
+  const place=(el,L,R)=>{
+    const g=ink(el), glyphs=g.filter(x=>!x.sp), w=glyphs.reduce((a,x)=>a+x.l+x.r,0);
+    const gaps=g.length-1; // a space sits between two gaps, so it counts double
+    const gap=(R-L-w)/gaps; let pos=L, xs=[];
+    g.forEach((x,i)=>{ if(x.sp){ xs.push(pos); pos+=gap; return; } xs.push(pos+x.l); pos+=x.l+x.r+gap; });
+    el.removeAttribute('text-anchor'); el.setAttribute('x', xs.map(v=>v.toFixed(2)).join(' '));
+  };
+  const main=lines.find(l=>l.classList.contains('main'));
+  // MONEY: fixed gap, centred on the box
+  const mg=ink(main), mw=mg.reduce((a,x)=>a+x.l+x.r,0)+10*(mg.length-1), L=260-mw/2, R=260+mw/2;
+  lines.forEach(l=>place(l,L,R));
+}
+if(document.fonts&&document.fonts.load){ Promise.all([document.fonts.load("400 58px 'Bebas Neue'"),document.fonts.load("600 16px Inter")]).then(fitLogo,fitLogo); } else fitLogo();
+
+/* ---------- good to check ---------- */
+$('#sites').innerHTML = SITES.map(s => `<a class="site" href="${s.url}" target="_blank" rel="noopener">
+  <div class="t"><b>${esc(s.name)}${s.age?`<span class="age">${s.age}</span>`:''}</b><p>${esc(s.note)}</p></div>${ICON.out}</a>`).join('');
+
+/* ---------- profile render ---------- */
+let headImg = null;
+function loadHead(){ headImg=null; if(!P.headshot) return; const i=new Image(); i.onload=()=>{headImg=i}; i.src=P.headshot; }
+function render(){
+  const shot=$('#shot');
+  if(P.headshot){
+    shot.classList.remove('empty');
+    shot.innerHTML=`<img src="${P.headshot}" alt="Headshot"><span class="chg">${ICON.cam.replace('width="34" height="34"','width="16" height="16"')}Change</span>`;
+    const i=shot.querySelector('img'); i.onload=()=>{ shot.style.aspectRatio = i.naturalWidth+'/'+i.naturalHeight; };
+  } else {
+    shot.classList.add('empty'); shot.style.aspectRatio='';
+    shot.innerHTML=`${ICON.cam}<span>Add headshot</span>`;
+  }
+  $('#name').innerHTML = P.name ? `${esc(P.name)} ${ICON.pen}` : `Add your name <small>tap to edit</small>`;
+  const st=[P.age&&P.age, P.height&&P.height, P.location&&P.location].filter(Boolean);
+  $('#stats').innerHTML = (st.length? st.map(s=>`<button class="chip stat" data-stats>${esc(s)}</button>`).join('') : '') +
+    `<button class="chip add" data-stats>${st.length?'Edit details':'+ Age, height, location'}</button>`;
+  $('#badges').innerHTML = P.badges.map((b,i)=>`<button class="chip" data-badge="${i}">${esc(b)}</button>`).join('') +
+    `<button class="chip add" data-addbadge>+ Add badge</button>`;
+  $('#rows').innerHTML = SECTIONS.map(s => {
+    const v=P[s.id]||'';
+    return `<div class="row" role="button" tabindex="0" data-edit="${s.id}"><div class="t"><b>${s.title}</b><p class="${v?'':'ph'}">${esc(v||s.ph)}</p></div>
+      <button class="cp" data-copy="${s.id}" aria-label="Copy ${s.title}">${ICON.copy}</button></div>`;
+  }).join('');
+}
+
+/* ---------- navigation ---------- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id==='s-'+id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.go===id));
+  try{ sessionStorage.setItem('tab',id) }catch(e){}
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+go((()=>{try{return sessionStorage.getItem('tab')}catch(e){}})() || 'profile');
+
+/* ---------- sheet ---------- */
+function openSheet(html, onSave){
+  const sh=$('#sheet'); sh.innerHTML=html; $('#scrim').style.display='block';
+  requestAnimationFrame(()=>sh.classList.add('on'));
+  const s=sh.querySelector('[data-save]'); if(s) s.onclick=()=>{ if(onSave()!==false){ closeSheet(); } };
+  const c=sh.querySelector('[data-cancel]'); if(c) c.onclick=closeSheet;
+  const f=sh.querySelector('input,textarea'); if(f) setTimeout(()=>f.focus(),260);
+  return sh;
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); $('#scrim').style.display='none'; }
+$('#scrim').onclick=closeSheet;
+const btns = '<div class="two"><button class="btn ln" data-cancel>Cancel</button><button class="btn" data-save>Save</button></div>';
+
+$('#name').onclick=()=>openSheet(`<h3 class="disp">Your name</h3><input id="f-name" value="${esc(P.name)}" placeholder="Full name" autocomplete="name">${btns}`,
+  ()=>{P.name=$('#f-name').value.trim(); save(); render();});
+
+function editStats(){
+  openSheet(`<h3 class="disp">Your details</h3>
+    <label>Age</label><input id="f-age" value="${esc(P.age)}" placeholder="17">
+    <label>Height</label><input id="f-height" value="${esc(P.height)}" placeholder="5'9&quot;">
+    <label>Location</label><input id="f-loc" value="${esc(P.location)}" placeholder="London">${btns}`,
+  ()=>{P.age=$('#f-age').value.trim(); P.height=$('#f-height').value.trim(); P.location=$('#f-loc').value.trim(); save(); render();});
+}
+const SUGGEST=['Dancer','Actor','Singer','Model','Choreographer','Musical theatre'];
+function addBadge(){
+  const left=SUGGEST.filter(s=>!P.badges.includes(s));
+  const sh=openSheet(`<h3 class="disp">Add a badge</h3><input id="f-badge" placeholder="e.g. Actor" maxlength="24">
+    ${left.length?`<div class="qs">${left.map(s=>`<button class="chip add" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}${btns}`,
+  ()=>{const v=$('#f-badge').value.trim(); if(!v) return false; if(!P.badges.includes(v)) P.badges.push(v); save(); render();});
+  sh.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ if(!P.badges.includes(b.dataset.q)) P.badges.push(b.dataset.q); save(); render(); closeSheet(); });
+}
+function editBadge(i){
+  const sh=openSheet(`<h3 class="disp">Edit badge</h3><input id="f-badge" value="${esc(P.badges[i])}" maxlength="24">${btns}<button class="del" data-del>Remove this badge</button>`,
+    ()=>{const v=$('#f-badge').value.trim(); if(v) P.badges[i]=v; else P.badges.splice(i,1); save(); render();});
+  sh.querySelector('[data-del]').onclick=()=>{P.badges.splice(i,1); save(); render(); closeSheet();};
+}
+function editSection(id){
+  const s=SECTIONS.find(x=>x.id===id);
+  const tag = id==='showreel' ? `<input id="f-sec" type="url" inputmode="url" value="${esc(P[id])}" placeholder="https://">` : `<textarea id="f-sec" placeholder="${esc(s.ph)}">${esc(P[id])}</textarea>`;
+  openSheet(`<h3 class="disp">${s.title}</h3>${tag}${btns}`, ()=>{P[id]=$('#f-sec').value.trim(); save(); render();});
+}
+
+/* ---------- clicks on profile ---------- */
+$('#s-profile').addEventListener('click', e=>{
+  const cp=e.target.closest('[data-copy]');
+  if(cp){ e.stopPropagation(); copyText(cp); return; }
+  const ed=e.target.closest('[data-edit]'); if(ed) return editSection(ed.dataset.edit);
+  if(e.target.closest('[data-stats]')) return editStats();
+  if(e.target.closest('[data-addbadge]')) return addBadge();
+  const b=e.target.closest('[data-badge]'); if(b) return editBadge(+b.dataset.badge);
+});
+$('#s-profile').addEventListener('keydown', e=>{ if(e.key==='Enter'){ const ed=e.target.closest('[data-edit]'); if(ed && e.target===ed) editSection(ed.dataset.edit);} });
+
+function copyText(btn){
+  const v=P[btn.dataset.copy]||'';
+  if(!v){ toast('Nothing to copy yet'); return; }
+  const done=()=>{ btn.classList.add('done'); btn.innerHTML=ICON.tick; toast('Copied'); setTimeout(()=>{btn.classList.remove('done'); btn.innerHTML=ICON.copy;},1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(done, ()=>fallbackCopy(v,done)); }
+  else fallbackCopy(v,done);
+}
+function fallbackCopy(v,done){ const t=document.createElement('textarea'); t.value=v; t.setAttribute('readonly',''); t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0,99999); try{document.execCommand('copy'); done();}catch(e){toast('Could not copy');} t.remove(); }
+
+/* ---------- headshot ---------- */
+$('#shot').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ const img=new Image(); img.onload=()=>{
+      const max=1400, k=Math.min(1, max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      P.headshot=c.toDataURL('image/jpeg',.86); save(); loadHead(); render(); toast('Headshot saved');
+    }; img.src=r.result; };
+  r.readAsDataURL(f); e.target.value='';
+};
+
+/* ---------- CV drawing (A4 at 150 dpi) ---------- */
+const CW=1240, CH=1754;
+function wrap(ctx, text, maxW){
+  const out=[];
+  String(text).split('\n').forEach(par=>{
+    const words=par.split(/\s+/).filter(Boolean); if(!words.length){ out.push(''); return; }
+    let line='';
+    words.forEach(w=>{ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){ out.push(line); line=w; } else line=t; });
+    out.push(line);
+  });
+  return out;
+}
+function drawCV(){
+  const c=document.createElement('canvas'); c.width=CW; c.height=CH; const x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,CW,CH);
+  // header band
+  x.fillStyle='#9B1526'; x.fillRect(0,0,CW,250);
+  x.fillStyle='#fff'; x.font="400 120px 'Bebas Neue'"; x.textBaseline='alphabetic';
+  if('letterSpacing' in x) x.letterSpacing='4px';
+  x.fillText((P.name||'Your name').toUpperCase(), 80, 160);
+  if('letterSpacing' in x) x.letterSpacing='3px';
+  x.font="600 26px Inter"; x.fillStyle='#FFD9DE';
+  x.fillText(P.badges.join('  ·  ').toUpperCase(), 84, 208);
+  if('letterSpacing' in x) x.letterSpacing='0px';
+  // left column
+  const LX=80, LW=420; let ly=310;
+  if(headImg){
+    const h=Math.min(LW*headImg.naturalHeight/headImg.naturalWidth, 640);
+    const w=h*headImg.naturalWidth/headImg.naturalHeight;
+    x.drawImage(headImg, LX+(LW-w)/2, ly, w, h);
+    x.strokeStyle='#9B1526'; x.lineWidth=6; x.strokeRect(LX+(LW-w)/2-3, ly-3, w+6, h+6);
+    ly+=h+50;
+  }
+  const facts=[['Age',P.age],['Height',P.height],['Location',P.location]].filter(f=>f[1]);
+  facts.forEach(([k,v])=>{ x.fillStyle='#9B1526'; x.font="400 34px 'Bebas Neue'"; x.fillText(k.toUpperCase(), LX, ly);
+    x.fillStyle='#1C0D0F'; x.font="500 28px Inter"; x.fillText(v, LX+150, ly); ly+=48; });
+  // right column
+  const RX=560, RW=CW-RX-80;
+  const secs=SECTIONS.filter(s=>s.id!=='showreel' || P.showreel).filter(s=>P[s.id]);
+  let links=[];
+  function layout(fs, draw){
+    let y=320; links=[];
+    for(const s of secs){
+      if(draw){ x.fillStyle='#9B1526'; x.font="400 46px 'Bebas Neue'"; x.fillText(s.title.toUpperCase(), RX, y);
+        x.fillRect(RX, y+12, 60, 4); }
+      y+=22;
+      x.font=`400 ${fs}px Inter`;
+      const lines=wrap(x, P[s.id], RW), y0=y;
+      for(const ln of lines){ y+=fs*1.5; if(draw){ x.fillStyle = s.id==='showreel' ? '#9B1526' : '#1C0D0F'; x.fillText(ln, RX, y); } }
+      if(s.id==='showreel' && /^https?:\/\//i.test(P.showreel)) links.push({y0:y0, y1:y+10, url:P.showreel});
+      y+=86;
+    }
+    return y;
+  }
+  let fs=27; while(fs>17 && layout(fs,false) > CH-90) fs--;
+  layout(fs,true);
+  // footer rule
+  x.fillStyle='#9B1526'; x.fillRect(0,CH-24,CW,24);
+  return {canvas:c, links, RX, RW};
+}
+
+/* ---------- save / share ---------- */
+function dataURLtoBlob(d){ const [h,b]=d.split(','); const m=h.match(/:(.*?);/)[1]; const s=atob(b); const a=new Uint8Array(s.length); for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i); return new Blob([a],{type:m}); }
+function fileName(ext){ return ((P.name||'My').trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-')||'My') + '-CV.' + ext; }
+function share(blob, name, fallback){
+  const file=new File([blob], name, {type:blob.type});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({files:[file]}).catch(err=>{ if(err && err.name!=='AbortError') fallback(); });
+  } else fallback();
+}
+function download(blob,name){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }
+function needsInfo(){ if(!P.name && !P.about && !P.headshot){ toast('Add your details first'); return true; } return false; }
+
+$('#png').onclick=()=>{
+  if(needsInfo()) return;
+  const {canvas}=drawCV(); const d=canvas.toDataURL('image/png'); const blob=dataURLtoBlob(d);
+  share(blob, fileName('png'), ()=>{ $('#pvImg').src=d; $('#pv').classList.add('on'); });
+};
+$('#pdf').onclick=()=>{
+  if(needsInfo()) return;
+  if(!window.jspdf){ toast('Still loading, try again'); return; }
+  const {canvas,links}=drawCV();
+  const pdf=new window.jspdf.jsPDF({unit:'pt', format:'a4', compress:true});
+  const pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight(), k=pw/CW;
+  pdf.addImage(canvas.toDataURL('image/jpeg',.92),'JPEG',0,0,pw,ph);
+  links.forEach(l=>pdf.link(560*k, l.y0*k, (CW-640)*k, (l.y1-l.y0)*k, {url:l.url}));
+  const blob=pdf.output('blob');
+  share(blob, fileName('pdf'), ()=>download(blob, fileName('pdf')));
+};
+$('#pvClose').onclick=()=>$('#pv').classList.remove('on');
+
+/* ---------- backup ---------- */
+$('#backup').onclick=()=>{
+  const blob=new Blob([JSON.stringify({app:'make-that-money', v:1, saved:new Date().toISOString(), profile:P})],{type:'application/json'});
+  const name='make-that-money-backup.json';
+  share(blob, name, ()=>download(blob,name));
+};
+$('#restore').onclick=()=>$('#restoreFile').click();
+$('#restoreFile').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  f.text().then(t=>{ const d=JSON.parse(t); if(!d||d.app!=='make-that-money') throw 0;
+    P=Object.assign({},BLANK,d.profile); save(); loadHead(); render(); toast('Profile restored'); })
+   .catch(()=>toast('That file is not a backup'));
+  e.target.value='';
+};
+
+/* ---------- start ---------- */
+loadHead(); render();
+if(document.fonts){ document.fonts.load("400 40px 'Bebas Neue'"); document.fonts.load("400 20px Inter"); document.fonts.load("600 20px Inter"); }
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
