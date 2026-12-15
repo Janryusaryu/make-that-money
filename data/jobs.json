@@ -16,9 +16,7 @@
    "source": "The Place",
    "url": "https://theplace.org.uk/opportunities/pointe-black-ballet-2026-auditions-training-performance-opportunities",
    "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
+   "flags": []
   },
   {
    "id": "32a66acd680f",
@@ -35,16 +33,14 @@
    "source": "The Place",
    "url": "https://theplace.org.uk/opportunities/performer-call-out-how-to-build-the-city",
    "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
+   "flags": []
   },
   {
    "id": "355f46aa3956",
    "title": "PRINCIPAL CASTING OPPORTUNITIES",
    "company": "Epsom Light Opera Company",
    "place": "Surrey",
-   "region": "london-essex",
+   "region": "uk",
    "types": [
     "Acting",
     "Theatre",
@@ -74,9 +70,7 @@
    "source": "The Place",
    "url": "https://theplace.org.uk/opportunities/open-audition-matsena-productions-kabel",
    "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
+   "flags": []
   },
   {
    "id": "f68e74a46cb6",
@@ -95,30 +89,7 @@
    "source": "The Place",
    "url": "https://theplace.org.uk/opportunities/dance-theatre-project-funded-by-arts-council-england",
    "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
-  },
-  {
-   "id": "4c99b13634bc",
-   "title": "Casting dancers with controlled body movement for rap music video",
-   "company": "",
-   "place": "Lithuania",
-   "region": "uk",
-   "types": [
-    "Dance",
-    "Theatre",
-    "Music video"
-   ],
-   "age": "Check age",
-   "pay": "£3200",
-   "closing": "",
-   "source": "The Place",
-   "url": "https://theplace.org.uk/opportunities/rap-music-video",
-   "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
+   "flags": []
   },
   {
    "id": "19b0f05eb9e4",
@@ -136,9 +107,7 @@
    "source": "The Place",
    "url": "https://theplace.org.uk/opportunities/caitlin-barnett-company-seeking-dancers-for-two-ongoing-projects",
    "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
+   "flags": []
   },
   {
    "id": "455699e3a1f8",
@@ -155,9 +124,7 @@
    "source": "The Place",
    "url": "https://theplace.org.uk/opportunities/audition-callout-contemporary-dancers-for-new-work-by-akshay-sharma",
    "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
+   "flags": []
   },
   {
    "id": "6a6d30333a66",
@@ -177,9 +144,7 @@
    "source": "The Place",
    "url": "https://theplace.org.uk/opportunities/audition-call-out-for-new-work-by-say-2",
    "found": "2026-12-15",
-   "flags": [
-    "No company name"
-   ]
+   "flags": []
   }
  ],
  "seen": [

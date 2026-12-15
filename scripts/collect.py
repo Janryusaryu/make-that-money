@@ -42,6 +42,7 @@ SOURCES = [
                   for suffix in ['', '?rss=true']],
         'item': r'^https://jobs\.thestage\.co\.uk/career/\d+/',
         'performing_board': True,   # these categories are all performing jobs
+        'expects_company': True,    # every advert here names its company
     },
     {
         'name': 'The Place',
@@ -102,7 +103,10 @@ UK = (r'\b(uk|united kingdom|england|scotland|wales|northern ireland|birmingham|
 ABROAD = (r'cruise|cruise ship|overseas|abroad|international tour|europe tour|\b(spain|france|germany|italy|greece|'
           r'cyprus|dubai|uae|usa|united states|canada|china|japan|singapore|australia|portugal|turkey|egypt|malta|'
           r'netherlands|belgium|switzerland|austria|qatar|saudi|hong kong|macau|korea|mexico|caribbean|tenerife|'
-          r'ibiza|mallorca|majorca|disneyland paris)\b')
+          r'ibiza|mallorca|majorca|disneyland paris|lithuania|latvia|estonia|poland|czech|hungary|romania|bulgaria|croatia|serbia|'
+          r'slovenia|slovakia|sweden|norway|denmark|finland|iceland|india|thailand|brazil|south africa|nigeria|israel|morocco|'
+          r'vilnius|riga|berlin|paris|madrid|barcelona|milan|rome|amsterdam|lisbon|prague|vienna|warsaw|budapest|dublin|'
+          r'new york|los angeles|las vegas|toronto|sydney|tokyo)\b')
 
 MALE_ONLY = r'\b(male (dancers?|performers?|actors?|models?) only|seeking (a )?male|men only|boys only|playing age .{0,20}\bmale\b(?! and female))'
 NEVER_SHOW = r'\bnud(e|ity)\b|topless|lingerie|underwear|swimwear|adult content|\bxxx\b|\bglamour\b|onlyfans'
@@ -240,6 +244,10 @@ def region_of(where, text, title=''):
     hay = f'{where}\n{text}'
     if find(LONDON, where) or find(ESSEX, where):
         return 'london-essex'
+    if where and not find(r'various|nationwide|tbc|multiple|several|remote|online', where):
+        if find(ABROAD, where):
+            return 'abroad'
+        return 'uk'   # a named place that isn't London or Essex
     if find(ABROAD, where):
         return 'abroad'
     if find(ABROAD, text) and not find(LONDON + '|' + ESSEX + '|' + UK, text):
@@ -307,7 +315,7 @@ def assess(ad, source, today):
     if close and close < today:
         return None, 'already closed'
     flags = [msg for p, msg in WARNINGS if find(p, t)]
-    if not ad['company']:
+    if not ad['company'] and source.get('expects_company'):
         flags.append('No company name')
     job = {
         'id': hashlib.sha1(re.sub(r'[?#].*$', '', ad['url']).encode()).hexdigest()[:12],
