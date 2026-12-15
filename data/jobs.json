@@ -1,1 +1,183 @@
-{"updated": "", "jobs": [], "seen": []}
+{
+ "updated": "2026-12-15T17:30+00:00",
+ "jobs": [
+  {
+   "id": "3b56cb10a8ac",
+   "title": "£5 Improvisational Jams to Electronic Music",
+   "company": "Sixth Improvisation Jams",
+   "place": "",
+   "region": "london-essex",
+   "types": [
+    "Dance",
+    "Theatre"
+   ],
+   "age": "Check age",
+   "pay": "£5",
+   "closing": "",
+   "source": "The Place",
+   "url": "https://theplace.org.uk/opportunities/5-improvisational-jams-to-electronic-music",
+   "found": "2026-12-15",
+   "flags": []
+  },
+  {
+   "id": "1a6f61c01104",
+   "title": "Totally Thames festival Seed Funder Programme",
+   "company": "",
+   "place": "? We will assist successful applicants in securing a unique riverside location t",
+   "region": "london-essex",
+   "types": [
+    "Dance",
+    "Theatre"
+   ],
+   "age": "Check age",
+   "pay": "£1,000",
+   "closing": "",
+   "source": "The Place",
+   "url": "https://theplace.org.uk/opportunities/totally-thames-festival-seed-funder-programme",
+   "found": "2026-12-15",
+   "flags": [
+    "No company name"
+   ]
+  },
+  {
+   "id": "b7bc00f5d179",
+   "title": "Sol Dans Company: January Studio Sessions",
+   "company": "",
+   "place": "Chisenhale Dance Space, London",
+   "region": "london-essex",
+   "types": [
+    "Dance",
+    "Theatre"
+   ],
+   "age": "Check age",
+   "pay": "£55",
+   "closing": "",
+   "source": "The Place",
+   "url": "https://theplace.org.uk/opportunities/sol-dans-company-january-studio-sessions",
+   "found": "2026-12-15",
+   "flags": [
+    "No company name"
+   ]
+  },
+  {
+   "id": "ec211010a28a",
+   "title": "Open Call: Glass School Symposium 2027 - Glass Boundaries, Crossing Disciplines and Technology | Job",
+   "company": "",
+   "place": ", Contact Number and Email Address",
+   "region": "uk",
+   "types": [
+    "Performing"
+   ],
+   "age": "18+",
+   "pay": "£10",
+   "closing": "",
+   "source": "Arts Jobs (Arts Council England)",
+   "url": "https://www.artsjobs.org.uk/jobs/88708",
+   "found": "2026-12-15",
+   "flags": [
+    "No company name"
+   ]
+  },
+  {
+   "id": "d8ecfaa66f8b",
+   "title": "One Dance UK",
+   "company": "Dancers' Career Development",
+   "place": "Flexible UK/London",
+   "region": "london-essex",
+   "types": [
+    "Dance"
+   ],
+   "age": "Check age",
+   "pay": "Unpaid",
+   "closing": "2027-01-01",
+   "source": "One Dance UK",
+   "url": "https://onedanceuk.org/jobs/chair-of-the-board-of-trustees-1",
+   "found": "2026-12-15",
+   "flags": []
+  },
+  {
+   "id": "3b4ddf7f5c8f",
+   "title": "Isadora Programming Consulatant | Job",
+   "company": "Chanje Kunda",
+   "place": "Contact Theatre Oxford Rd, Manchester M15 6JA",
+   "region": "uk",
+   "types": [
+    "Dance",
+    "Theatre"
+   ],
+   "age": "Check age",
+   "pay": "£10",
+   "closing": "",
+   "source": "Arts Jobs (Arts Council England)",
+   "url": "https://www.artsjobs.org.uk/jobs/88568",
+   "found": "2026-12-15",
+   "flags": []
+  },
+  {
+   "id": "286580491a01",
+   "title": "Free Dance Den subscription for freelancer dancers",
+   "company": "",
+   "place": "freelancers can network with others, find information on how to support their he",
+   "region": "uk",
+   "types": [
+    "Dance"
+   ],
+   "age": "Check age",
+   "pay": "",
+   "closing": "",
+   "source": "The Place",
+   "url": "https://theplace.org.uk/opportunities/free-dance-den-subscription-for-freelancer-dancers",
+   "found": "2026-12-15",
+   "flags": [
+    "No company name"
+   ]
+  },
+  {
+   "id": "7aa24fd7bb63",
+   "title": "Choreodrome 2027 Call Out",
+   "company": "founded and driven by Artistic Director, Joseph Toonga.",
+   "place": "s.",
+   "region": "london-essex",
+   "types": [
+    "Dance",
+    "Theatre"
+   ],
+   "age": "Check age",
+   "pay": "£2,000",
+   "closing": "2027-01-20",
+   "source": "The Place",
+   "url": "https://theplace.org.uk/opportunities/choreodrome-2027-call-out",
+   "found": "2026-12-15",
+   "flags": []
+  }
+ ],
+ "seen": [
+  "https://onedanceuk.org/jobs/artistic-director-2",
+  "https://onedanceuk.org/jobs/ballet-teacher-2",
+  "https://onedanceuk.org/jobs/chair-of-the-board-of-trustees-1",
+  "https://onedanceuk.org/jobs/engagement-producer-dance",
+  "https://onedanceuk.org/jobs/executive-producers",
+  "https://onedanceuk.org/jobs/head-of-strategic-projects-fixed-term-maternity-cover-contract",
+  "https://onedanceuk.org/jobs/producer-artists-programming",
+  "https://onedanceuk.org/jobs/sports-and-dance-physiotherapist",
+  "https://theplace.org.uk/opportunities/5-improvisational-jams-to-electronic-music",
+  "https://theplace.org.uk/opportunities/choreodrome-2027-call-out",
+  "https://theplace.org.uk/opportunities/dance-teacher-regular-and-for-a-school-dance-project",
+  "https://theplace.org.uk/opportunities/doing-dramaturgy-2027-applications-now-open",
+  "https://theplace.org.uk/opportunities/free-dance-den-subscription-for-freelancer-dancers",
+  "https://theplace.org.uk/opportunities/growth-team-volunteers-wanted",
+  "https://theplace.org.uk/opportunities/rise-subsidised-artist-studio-space",
+  "https://theplace.org.uk/opportunities/sol-dans-company-january-studio-sessions",
+  "https://theplace.org.uk/opportunities/totally-thames-festival-seed-funder-programme",
+  "https://www.artsjobs.org.uk/jobs/88568",
+  "https://www.artsjobs.org.uk/jobs/88569",
+  "https://www.artsjobs.org.uk/jobs/88685",
+  "https://www.artsjobs.org.uk/jobs/88708",
+  "https://www.artsjobs.org.uk/jobs/88718",
+  "https://www.artsjobs.org.uk/jobs/88727",
+  "https://www.artsjobs.org.uk/jobs/88735",
+  "https://www.artsjobs.org.uk/jobs/88736",
+  "https://www.artsjobs.org.uk/jobs/88737",
+  "https://www.artsjobs.org.uk/jobs/88740"
+ ]
+}
