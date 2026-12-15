@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '0 16,17 * * *'
   workflow_dispatch:   # lets you run it by hand from the Actions tab
+    inputs:
+      debug:
+        description: 'Print extra detail about The Stage pages'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -42,6 +47,8 @@ jobs:
 
       - name: Search for new jobs
         if: steps.time.outputs.go == 'yes'
+        env:
+          DEBUG_STAGE: ${{ github.event.inputs.debug }}
         run: |
           pip install -r scripts/requirements.txt
           python scripts/collect.py

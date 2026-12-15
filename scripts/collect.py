@@ -9,6 +9,7 @@ Only facts and a link are kept, never the full advert, so she always
 reads and applies on the original site.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -314,8 +315,13 @@ def main():
                 continue
             anchors = soup.find_all('a', href=True)
             print(f'  list page: {page} title={soup.title.string.strip()[:60] if soup.title and soup.title.string else "?"} links={len(anchors)}')
-            if src['name'] == 'The Stage Jobs':
-                print('  sample links:', [urljoin(page, a['href']) for a in anchors if '/job' in a['href']][:5])
+            if src['name'] == 'The Stage Jobs' and os.environ.get('DEBUG_STAGE'):
+                hrefs = sorted({urljoin(page, a['href']) for a in anchors})
+                print('  ALL LINKS:', hrefs)
+                body = soup.get_text(' ', strip=True)
+                i = body.find('Butlins')
+                print('  TEXT AROUND LISTINGS:', body[max(0, i-600):i+400] if i >= 0 else body[:1500])
+                print('  SCRIPTS:', [sc.get('src') for sc in soup.find_all('script') if sc.get('src')][:15])
             for a in anchors:
                 href = urljoin(page, a['href']).split('#')[0]
                 if re.match(src['item'], href) and href not in links:
