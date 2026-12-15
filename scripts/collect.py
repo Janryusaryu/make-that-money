@@ -36,6 +36,10 @@ SOURCES = [
         'lists': ['https://jobs.thestage.co.uk/auditions',
                   'https://jobs.thestage.co.uk/performers-opportunities'],
         'item': r'^https://jobs\.thestage\.co\.uk/job/\d+/',
+        'rss': ['https://jobs.thestage.co.uk/jobsrss/?sector=auditions',
+                'https://jobs.thestage.co.uk/jobsrss/auditions/',
+                'https://jobs.thestage.co.uk/jobsrss/?keywords=audition',
+                'https://jobs.thestage.co.uk/jobsrss/'],
         'performing_board': True,   # everything here is a performing job
     },
     {
@@ -318,6 +322,22 @@ def main():
                 print('  sample links:', [urljoin(page, a['href']) for a in anchors if '/job' in a['href']][:5])
             for a in anchors:
                 href = urljoin(page, a['href']).split('#')[0]
+                if re.match(src['item'], href) and href not in links:
+                    links.append(href)
+        for feed in src.get('rss', []):
+            if not allowed(feed):
+                print(f'  skip feed (robots.txt): {feed}')
+                continue
+            time.sleep(PAUSE)
+            try:
+                r = session.get(feed, timeout=30)
+            except requests.RequestException as e:
+                print(f'  feed error: {feed}: {e}')
+                continue
+            items = re.findall(r'<link>\s*(?:<!\[CDATA\[)?\s*(https?://[^<\]\s]+)', r.text)
+            print(f'  feed {r.status_code} {r.headers.get("content-type", "")[:30]} items={len(items)}: {feed}')
+            for href in items:
+                href = href.split('?')[0]
                 if re.match(src['item'], href) and href not in links:
                     links.append(href)
         print(f'  {len(links)} adverts listed')
