@@ -141,6 +141,8 @@ nav button.on{color:var(--white)}
 .heart svg{width:22px;height:22px}
 .heart.on svg{fill:var(--red)}
 .src{font-size:12px;color:#8a7275;margin-top:8px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kinds span{font-size:12px;font-weight:600;color:var(--red);background:#FBEFF1;border-radius:99px;padding:3px 10px}
 .empty{border:1.5px dashed #3a2226;border-radius:18px;padding:22px 18px;text-align:center;color:var(--line);margin-bottom:12px}
 .empty h2{font-size:26px;color:#fff;margin-bottom:4px}
 .about{background:var(--deep);border-radius:18px;padding:18px;margin-top:26px;font-size:15px}
@@ -323,7 +325,7 @@ $('#sites').innerHTML = SITES.map(s => `<a class="site" href="${s.url}" target="
 /* ---------- jobs ---------- */
 const VAPID_PUBLIC = 'BMFMRpw4WzyoAWXD98qqkHSB_4v5sL41AG2l6zTfiKTTfH51jX4Fnp932DnQYN8u--cjgfLaszNZ4c7R1kVOZsc';
 const REGIONS = [{id:'london-essex', label:'London + Essex'}, {id:'uk', label:'Rest of UK'}, {id:'all', label:'All UK'}];
-const TYPE_LIST = ['All','Dance','Acting','Theatre','Music video','Modelling','Singing'];
+const TYPE_LIST = ['All','Dance','Acting','Theatre','Music video','Modelling','Singing','Extras'];
 let JOBS = [], UPDATED = '';
 let region = 'london-essex', jtype = 'All';
 const SKEY = 'mtm-saved-v1';
@@ -352,7 +354,8 @@ function jobCard(j){
     ${line1?`<p>${line1}</p>`:''}<p>${line2}</p>${flags}
     <div class="acts"><a href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">View and apply</a>
       <button class="heart${SAVED[j.id]?' on':''}" data-fav="${esc(j.id)}" aria-label="Save job">${HEART}</button></div>
-    <div class="src">From ${esc(j.source)} · ${esc((j.types||[]).join(', '))}</div>
+    <div class="kinds">${(j.types||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    <div class="src">From ${esc(j.source)}</div>
   </article>`;
 }
 

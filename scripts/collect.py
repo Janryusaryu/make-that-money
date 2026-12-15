@@ -34,10 +34,14 @@ KEEP_DAYS_NO_DATE = 45  # jobs with no closing date drop off after this
 SOURCES = [
     {
         'name': 'The Stage Jobs',
-        'lists': ['https://jobs.thestage.co.uk/auditions',
-                  'https://jobs.thestage.co.uk/performers-opportunities'],
-        'item': r'^https://jobs\.thestage\.co\.uk/job/\d+/',
-        'performing_board': True,   # everything here is a performing job
+        # performer categories only; addresses that don't exist are skipped
+        'lists': [f'https://jobs.thestage.co.uk/{c}{suffix}'
+                  for c in ['auditions', 'performers-opportunities', 'dancing-choreography', 'dancing-and-choreography',
+                            'models', 'singers-vocalists', 'singers-and-vocalists', 'entertainers', 'performing-arts',
+                            'light-entertainment-comedy', 'theme-parks', 'uk-holiday-centres']
+                  for suffix in ['', '?rss=true']],
+        'item': r'^https://jobs\.thestage\.co\.uk/career/\d+/',
+        'performing_board': True,   # these categories are all performing jobs
     },
     {
         'name': 'The Place',
@@ -67,10 +71,11 @@ TYPES = {
     'Music video': r'music video',
     'Modelling': r'\bmodel(s|ling|ing)?\b|fashion show|catwalk|runway|photoshoot|photo shoot|campaign shoot',
     'Singing': r'\bsing(er|ers|ing)\b|vocalist',
+    'Extras': r'\bextras?\b|background (artist|actor|performer)s?|supporting artist|crowd scene|walk[- ]on',
 }
-PERFORMER = r'audition|casting|open call|call ?out|seeking .{0,30}(dancer|performer|actor|actress|model)|performer|dancer|actor|actress|\bmodels?\b'
+PERFORMER = r'audition|casting|open call|call ?out|seeking .{0,30}(dancer|performer|actor|actress|model)|performer|dancer|actor|actress|\bmodels?\b|singer|vocalist|\bextras?\b|supporting artist|background artist'
 STRONG = (r'audition|casting|open call for (dancers|performers|actors|models)|call ?out for (dancers|performers)|'
-          r'(dancers?|performers?|actors?|actress(es)?|models?|singers?) (wanted|needed|required)|'
+          r'(dancers?|performers?|actors?|actress(es)?|models?|singers?|extras|supporting artists?|background artists?) (wanted|needed|required)|'
           r'(seeking|looking for|recruiting) .{0,40}(dancers?|performers?|actors?|actress(es)?|models?)|'
           r'\b(paid|professional) (role|job|contract|engagement)|music video|showreel|self[- ]tape')
 NOT_A_JOB = (r'\b(workshop|class(es)?|jam|jams|funding|funder|grant|bursary|residenc(y|ies)|studio (space|sessions?)|'
@@ -78,7 +83,9 @@ NOT_A_JOB = (r'\b(workshop|class(es)?|jam|jams|funding|funder|grant|bursary|resi
              r'commission|volunteers?|internship|mentoring|talk|q&a)\b')
 STAFF = (r'\b(manager|officer|co-?ordinator|administrator|assistant producer|producer|technician|marketing|finance|'
          r'fundrais|trustee|director of|head of|box office|front of house|usher|bar staff|teacher|tutor|lecturer|'
-         r'facilitator|stage manager|lighting|sound engineer|wardrobe|costume maker|receptionist)\b')
+         r'facilitator|stage manager|lighting|sound engineer|wardrobe|costume maker|receptionist|crew|accountant|'
+         r'course leader|armoury|construction|scenic|carpenter|electrician|rigger|wigs|hair|make-?up|dresser|'
+         r'chaperone|driver|cleaner|chef|cook|host|sales|recruiter|engineer)\b')
 
 LONDON = (r'\blondon\b|camden|hackney|islington|westminster|lambeth|southwark|greenwich|lewisham|croydon|ealing|'
           r'brent|haringey|newham|tower hamlets|wandsworth|hammersmith|kensington|chelsea|barnet|bromley|bexley|'
@@ -134,6 +141,23 @@ def allowed(url):
             rp.parse([])
         _robots[host] = rp
     return _robots[host].can_fetch(UA, url)
+
+
+def get_any(url):
+    """Fetch a page or feed; returns (soup, raw text)."""
+    if not allowed(url):
+        print(f'  skip (robots.txt): {url}')
+        return None, ''
+    time.sleep(PAUSE)
+    try:
+        r = session.get(url, timeout=30)
+    except requests.RequestException as e:
+        print(f'  error: {url}: {e}')
+        return None, ''
+    if r.status_code != 200:
+        print(f'  {r.status_code}: {url}')
+        return None, ''
+    return BeautifulSoup(r.text, 'html.parser'), r.text
 
 
 def get(url):
@@ -251,7 +275,11 @@ def assess(ad, source, today):
     title_l = low(ad['title'])
     if find(NEVER_SHOW, t):
         return None, 'not suitable'
-    if not source['performing_board'] and not (find(STRONG, t) and find(PERFORMER, t)):
+    if source['performing_board']:
+        # performer categories: the advert itself must still be about performers
+        if not find(PERFORMER, low(ad['title']) + '\n' + t[:1500]):
+            return None, 'not a performing job'
+    elif not (find(STRONG, t) and find(PERFORMER, t)):
         return None, 'not a performing job'
     if find(NOT_A_JOB, title_l) and not find(r'audition|casting', title_l):
         return None, 'not a job (class, funding or event)'
@@ -310,9 +338,13 @@ def main():
         print(f'== {src["name"]}')
         links = []
         for page in src['lists']:
-            soup = get(page)
+            soup, raw = get_any(page)
             if not soup:
                 continue
+            for href in re.findall(r'https?://[^\s<>"\]]+', raw):   # links inside RSS feeds
+                href = href.split('?')[0].split('#')[0]
+                if re.match(src['item'], href) and href not in links:
+                    links.append(href)
             anchors = soup.find_all('a', href=True)
             print(f'  list page: {page} title={soup.title.string.strip()[:60] if soup.title and soup.title.string else "?"} links={len(anchors)}')
             if src['name'] == 'The Stage Jobs' and os.environ.get('DEBUG_STAGE'):
