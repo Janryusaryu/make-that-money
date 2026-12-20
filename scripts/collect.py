@@ -22,16 +22,22 @@ import requests
 from bs4 import BeautifulSoup
 from dateutil import parser as dparser
 
-ROOT = __file__.rsplit('/scripts/', 1)[0]
-DATA = f'{ROOT}/data/jobs.json'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data', 'jobs.json')
 UA = 'MakeThatMoneyBot/1.0 (personal job list; +https://github.com/Janryusaryu/make-that-money)'
 PAUSE = 2.0          # seconds between requests, to be polite
 MAX_NEW_PER_SOURCE = 40
-KEEP_DAYS_NO_DATE = 45  # jobs with no closing date drop off after this
+KEEP_DAYS_NO_DATE = 14  # jobs with no closing date drop off after this
 
 # Trusted sources only. Each one: list pages to read, and the pattern
 # that a single advert's link follows.
 SOURCES = [
+    {
+        'name': 'Casting Callback',
+        'lists': ['https://castingcallback.com/uk/jobs-actors'],
+        'item': r'^https://(www\.)?castingcallback\.com/job/\d+/[^/]+/?$',
+        'performing_board': True,
+    },
     {
         'name': 'The Stage Jobs',
         # performer categories only; addresses that don't exist are skipped
@@ -49,6 +55,14 @@ SOURCES = [
         'lists': ['https://theplace.org.uk/work-with-us/jobs-and-opportunities/artists-opportunities'],
         'item': r'^https://(www\.)?theplace\.org\.uk/opportunities/[\w-]+/?$',
         'performing_board': False,
+    },
+    {
+        'name': 'Dancing Opportunities',
+        'lists': [],
+        'rss': ['https://dancingopportunities.com/category/auditions/feed/'],
+        'item': r'^https://dancingopportunities\.com/[\w-]+/?$',
+        'performing_board': True,
+        'international': True,
     },
     {
         'name': 'One Dance UK',
@@ -108,7 +122,7 @@ ABROAD = (r'cruise|cruise ship|overseas|abroad|international tour|europe tour|\b
           r'vilnius|riga|berlin|paris|madrid|barcelona|milan|rome|amsterdam|lisbon|prague|vienna|warsaw|budapest|dublin|'
           r'new york|los angeles|las vegas|toronto|sydney|tokyo)\b')
 
-MALE_ONLY = r'\b(male (dancers?|performers?|actors?|models?) only|seeking (a )?male|men only|boys only|playing age .{0,20}\bmale\b(?! and female))'
+MALE_ONLY = r'\b(male only|male (dancers?|performers?|actors?|models?) only|seeking (a )?male|for (a )?.{0,25}\bmale (dancer|performer|actor|model|singer|vocalist)\b|men only|boys only|playing age .{0,20}\bmale\b(?! and female))'
 NEVER_SHOW = r'\bnud(e|ity)\b|topless|lingerie|underwear|swimwear|adult content|\bxxx\b|\bglamour\b|onlyfans'
 
 WARNINGS = [
@@ -189,6 +203,56 @@ def meta(soup, *names):
     return ''
 
 
+def jsonld_job(soup):
+    """Extract JobPosting structured data (closing date, company, location) before scripts are stripped."""
+    out = {'closing': None, 'company': '', 'where': ''}
+    for sc in soup.find_all('script', attrs={'type': re.compile(r'ld\+json', re.I)}):
+        raw = sc.string or sc.get_text() or ''
+        if not raw.strip():
+            continue
+        try:
+            payload = json.loads(raw)
+        except (ValueError, TypeError):
+            continue
+        nodes = payload if isinstance(payload, list) else [payload]
+        expanded = []
+        for n in nodes:
+            if isinstance(n, dict) and isinstance(n.get('@graph'), list):
+                expanded.extend(n['@graph'])
+            elif isinstance(n, dict):
+                expanded.append(n)
+        for node in expanded:
+            if not isinstance(node, dict):
+                continue
+            t = node.get('@type')
+            if t == 'JobPosting' or (isinstance(t, list) and 'JobPosting' in t):
+                vt = node.get('validThrough')
+                if isinstance(vt, str) and vt.strip():
+                    try:
+                        out['closing'] = dparser.parse(vt).date()
+                    except (ValueError, OverflowError):
+                        pass
+                org = node.get('hiringOrganization')
+                if isinstance(org, dict) and isinstance(org.get('name'), str):
+                    name = org['name'].strip()
+                    if low(name) not in ('casting callback', 'the place', 'the stage'):
+                        out['company'] = name
+                loc = node.get('jobLocation')
+                if isinstance(loc, list) and loc:
+                    loc = loc[0]
+                if isinstance(loc, dict):
+                    addr = loc.get('address')
+                    if isinstance(addr, dict):
+                        parts = [addr.get('addressLocality'), addr.get('addressRegion'), addr.get('addressCountry')]
+                        where = ', '.join(str(p).strip() for p in parts if isinstance(p, str) and p.strip())
+                        if where:
+                            out['where'] = where
+                    elif isinstance(addr, str) and addr.strip():
+                        out['where'] = addr.strip()
+                return out
+    return out
+
+
 def labelled(text, labels):
     """Find 'Label: value' on the page, e.g. 'Location: London'.
     Only short, name-like values count, so sentences are ignored."""
@@ -202,20 +266,42 @@ def labelled(text, labels):
 
 def parse_date(s, today):
     s = re.sub(r'(\d)(st|nd|rd|th)\b', r'\1', s)
+    has_year = re.search(r'\b20\d\d\b', s) is not None
     try:
         d = dparser.parse(s, dayfirst=True, fuzzy=True, default=dt.datetime(today.year, 1, 1)).date()
     except (ValueError, OverflowError):
         return None
-    if d < today - dt.timedelta(days=200):   # a date with no year that has wrapped
+    if not has_year and d < today - dt.timedelta(days=200):   # a date with no year that has wrapped
         d = d.replace(year=d.year + 1)
     return d
 
 
+DATE_PAT = (r'(\d{4}-\d{2}-\d{2}|'
+            r'\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:[,\s]+\d{4})?|'
+            r'(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}(?:st|nd|rd|th)?(?:[,\s]+\d{4})?|'
+            r'\d{1,2}[./]\d{1,2}[./]\d{2,4})')
+
+
 def closing_date(text, today):
-    m = re.search(r'(closing date|closes|deadline|apply by|applications close|submissions close|expiry date|expires)'
-                  r'[^\n\d]{0,25}(\d{1,2}(st|nd|rd|th)? \w+( \d{4})?|\d{1,2}/\d{1,2}/\d{2,4})', text, re.I)
+    m = re.search(
+        r'(closing date|closes|deadline(?: for applications)?|apply by|applications close|submissions close|expiry date|expires)'
+        r'[\s:,-]{0,20}(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*[,\s]+)?' + DATE_PAT,
+        text, re.I,
+    )
     if m:
-        return parse_date(m.group(2), today)
+        d = parse_date(m.group(2), today)
+        if d:
+            return d
+    # Fallback: if an explicit audition date is listed and already passed, treat that as closed
+    m = re.search(
+        r'(audition date|auditions? (?:will be |take place |are )?on|casting date)'
+        r'[\s:,-]{0,20}(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*[,\s]+)?' + DATE_PAT,
+        text, re.I,
+    )
+    if m:
+        d = parse_date(m.group(2), today)
+        if d and d < today:
+            return d
     return None
 
 
@@ -240,12 +326,14 @@ def pay_label(text):
     return ''
 
 
-def region_of(where, text, title=''):
+def region_of(where, text, international=False):
     hay = f'{where}\n{text}'
     if find(LONDON, where) or find(ESSEX, where):
         return 'london-essex'
-    if where and not find(r'various|nationwide|tbc|multiple|several|remote|online', where):
+    if where and not find(r'various|nationwide|tbc|multiple|several|remote|online|united kingdom|\buk\b', where):
         if find(ABROAD, where):
+            return 'abroad'
+        if international and not find(UK, where):
             return 'abroad'
         return 'uk'   # a named place that isn't London or Essex
     if find(ABROAD, where):
@@ -254,6 +342,8 @@ def region_of(where, text, title=''):
         return 'abroad'
     if find(LONDON, hay) or find(ESSEX, hay):
         return 'london-essex'
+    if international and not find(UK, hay):
+        return 'abroad'
     return 'uk'
 
 
@@ -261,6 +351,7 @@ def read_advert(url, source, today):
     soup = get(url)
     if not soup:
         return None
+    ld = jsonld_job(soup)
     for t in soup(['script', 'style', 'noscript', 'nav', 'footer', 'header', 'form']):
         t.decompose()
     h1 = soup.h1.get_text(' ', strip=True) if soup.h1 else ''
@@ -268,8 +359,9 @@ def read_advert(url, source, today):
     site = meta(soup, 'og:site_name')
     if not title or (site and title.strip().lower() == site.strip().lower()) or len(title) < 6:
         title = h1 or title
-    title = re.sub(r'\s*[|\-–]\s*(The Stage|The Place|One Dance UK|Arts Jobs|Job)\b.*$', '', title, flags=re.I).strip()
-    company_hint = place_hint = ''
+    title = re.sub(r'\s*[|\-–]\s*(The Stage|The Place|One Dance UK|Arts Jobs|Casting Callback|Dancing Opportunities|Job)\b.*$', '', title, flags=re.I).strip()
+    company_hint = ld['company']
+    place_hint = ld['where']
     if 'thestage.co.uk' in url and ' - ' in title:
         parts = [p.strip() for p in title.split(' - ')]
         title = parts[0]
@@ -281,7 +373,14 @@ def read_advert(url, source, today):
 
     company = company_hint or labelled(text, ['Recruiter', 'Employer', 'Company', 'Organisation', 'Organization', 'Advertiser', 'Posted by'])
     where = place_hint or labelled(text, ['Location', 'Where', 'Venue', 'Region', 'Based in'])
-    return {'title': title[:140], 'company': company[:80], 'where': where[:80], 'text': t, 'url': url}
+    return {
+        'title': title[:140],
+        'company': company[:80],
+        'where': where[:80],
+        'text': t,
+        'url': url,
+        'ld_closing': ld['closing'],
+    }
 
 
 # ---------- deciding ----------
@@ -307,13 +406,13 @@ def assess(ad, source, today):
         return None, 'for under 16s'
     if find(ABROAD, title_l):
         return None, 'abroad'
-    region = region_of(low(ad['where']), t)
+    region = region_of(low(ad['where']), t, international=source.get('international', False))
     if region == 'abroad':
         return None, 'abroad'
     types = [k for k, p in TYPES.items() if find(p, t)] or ['Performing']
-    close = closing_date(ad['text'], today)
+    close = ad.get('ld_closing') or closing_date(ad['text'], today)
     if close and close < today:
-        return None, 'already closed'
+        return None, f'already closed ({close.isoformat()})'
     flags = [msg for p, msg in WARNINGS if find(p, t)]
     if not ad['company'] and source.get('expects_company'):
         flags.append('No company name')
@@ -343,7 +442,7 @@ def dedupe_key(job):
 def main():
     today = dt.date.today()
     try:
-        data = json.load(open(DATA))
+        data = json.load(open(DATA, encoding='utf-8'))
     except (FileNotFoundError, json.JSONDecodeError):
         data = {'updated': '', 'jobs': [], 'seen': []}
     jobs = {j['id']: j for j in data.get('jobs', [])}
@@ -408,7 +507,7 @@ def main():
             jobs[job['id']] = job
             keys.add(k)
             new_ids.append(job['id'])
-            print(f'  + {job["title"][:60]} [{job["region"]}, {job["age"]}]')
+            print(f'  + {job["title"][:60]} [{job["region"]}, {job["age"]}, closes {job["closing"] or "n/a"}]')
 
     # drop closed jobs, and undated ones that are old
     keep = {}
@@ -425,9 +524,9 @@ def main():
         'jobs': sorted(keep.values(), key=lambda j: (j['found'], j['title']), reverse=True),
         'seen': sorted(seen)[-3000:],
     }
-    json.dump(out, open(DATA, 'w'), indent=1, ensure_ascii=False)
+    json.dump(out, open(DATA, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     new_local = [i for i in new_ids if i in keep and keep[i]['region'] == 'london-essex']
-    json.dump({'new': new_ids, 'new_london_essex': new_local}, open(f'{ROOT}/data/new.json', 'w'))
+    json.dump({'new': new_ids, 'new_london_essex': new_local}, open(os.path.join(ROOT, 'data', 'new.json'), 'w', encoding='utf-8'))
     print(f'Done: {len(new_ids)} new, {len(new_local)} in London + Essex, {len(keep)} on the list')
 
 

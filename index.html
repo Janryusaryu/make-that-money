@@ -88,6 +88,8 @@ nav button.on{color:var(--white)}
 .site svg{flex:none;width:24px;height:24px;color:var(--red)}
 .age{font-size:12px;font-weight:700;border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:1px 6px}
 .age.f{background:var(--red);color:#fff}
+.grp{font-size:22px;color:#fff;margin:20px 0 6px;letter-spacing:.03em}
+.grp-note{font-size:14px;color:var(--line);margin-bottom:12px}
 .foot{font-size:12px;color:var(--soft);margin-top:12px;text-align:center}
 
 /* placeholders */
@@ -189,7 +191,7 @@ nav button.on{color:var(--white)}
   <div class="hd"><h1 class="disp">Good to check</h1></div>
   <div class="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-    <span>These sites need a login, so we can't show their jobs here. Sign in and have a look yourself.</span>
+    <span>Trusted UK extras agencies, agents who take on new talent and casting sites worth checking yourself.</span>
   </div>
   <div id="sites"></div>
   <p class="foot">Prices and rules change, so check each site before you pay for anything.</p>
@@ -268,12 +270,41 @@ function save(){
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 
-const SITES = [
-  {name:'Mandy', url:'https://www.mandy.com/uk/jobs/dancers', note:'Dance and acting. Free to join, most applying is paid. Under 18s use Mandy Kids'},
-  {name:'Spotlight', url:'https://www.spotlight.com', note:'Main UK casting site. Under 18s need an agent'},
-  {name:'StarNow', url:'https://www.starnow.com', note:'Extras, adverts and more', age:'18+'},
-  {name:'Backstage UK', url:'https://www.backstage.com/uk/', note:'UK castings. Membership needed to apply'},
-  {name:'Open Auditions UK', url:'https://www.openauditions.uk', note:'Free open calls by email. Sign up to get them'}
+const SITE_GROUPS = [
+  {
+    title: 'Free extras agencies (London + Essex)',
+    note: 'Real extras agencies are free to join and only take a small cut from paid bookings. They message you directly when shoots need people.',
+    items: [
+      {name:'Casting Collective', url:'https://www.castingcollective.co.uk', note:'Major London TV and film extras agency. Free to register'},
+      {name:'Universal Extras', url:'https://www.universalextras.co.uk', note:'Big UK database for films, streaming series and adverts around London. Free to join'},
+      {name:'EP Casting Community', url:'https://www.epcastingcommunity.co.uk', note:'UK film and TV background work. Free profile with no prior agency needed'}
+    ]
+  },
+  {
+    title: 'Agents for new and emerging talent',
+    note: 'Never pay an upfront fee to join an agency. Real UK agents only take commission (usually 10 to 15%) after you get paid for a job. Check each site for open books.',
+    items: [
+      {name:'The PMA Directory', url:'https://thepma.com', note:'Official list of vetted UK talent agents. Use this to check any agency is genuine'},
+      {name:'Agent Sharpe', url:'https://www.sharpeacademy.co.uk', note:'London and Middlesex. Dancers, singers and actors. Welcomes emerging talent during open book windows'},
+      {name:'Freedom Talent Agency', url:'https://www.freedomtalentagency.com', note:'London based. Supportive agency for newer musical theatre and screen performers'},
+      {name:'Fusion Management', url:'https://www.fusionmng.com', note:'London and South East. Commercial dancers and all round performers for music videos, TV and live shows'},
+      {name:'Sandra Reynolds Agency', url:'https://www.sandrareynolds.co.uk', note:'Well known London agency with a strong commercial dance and movement book for fresh faces'},
+      {name:'TDH Agency', url:'https://www.tdhagency.com', note:'London based. Opens books periodically for versatile performers and recent graduates'},
+      {name:'The Academy Agency', url:'https://www.theacademyessex.co.uk', note:'Essex based agency supporting young performers progressing up to 18'}
+    ]
+  },
+  {
+    title: 'Casting sites (login needed)',
+    note: 'These platforms need your own account to apply. Some are free and some charge a membership.',
+    items: [
+      {name:'Casting Callback', url:'https://castingcallback.com/uk/jobs-actors', note:'Free UK acting, theatre, commercial and film castings. Also tracked in this app'},
+      {name:'Mandy', url:'https://www.mandy.com/uk/jobs/dancers', note:'Dance and acting. Free to join, most applying is paid. Under 18s use Mandy Kids'},
+      {name:'Spotlight', url:'https://www.spotlight.com', note:'Main UK casting site. Under 18s need an agent'},
+      {name:'StarNow', url:'https://www.starnow.com', note:'Extras, adverts and more', age:'18+'},
+      {name:'Backstage UK', url:'https://www.backstage.com/uk/', note:'UK castings. Membership needed to apply'},
+      {name:'Open Auditions UK', url:'https://www.openauditions.uk', note:'Free open calls by email. Sign up to get them'}
+    ]
+  }
 ];
 
 /* ---------- helpers ---------- */
@@ -319,8 +350,9 @@ function fitLogo(){
 if(document.fonts&&document.fonts.load){ Promise.all([document.fonts.load("400 58px 'Bebas Neue'"),document.fonts.load("600 16px Inter")]).then(fitLogo,fitLogo); } else fitLogo();
 
 /* ---------- good to check ---------- */
-$('#sites').innerHTML = SITES.map(s => `<a class="site" href="${s.url}" target="_blank" rel="noopener">
-  <div class="t"><b>${esc(s.name)}${s.age?`<span class="age">${s.age}</span>`:''}</b><p>${esc(s.note)}</p></div>${ICON.out}</a>`).join('');
+$('#sites').innerHTML = SITE_GROUPS.map(g => `<h2 class="disp grp">${esc(g.title)}</h2><p class="grp-note">${esc(g.note)}</p>` +
+  g.items.map(s => `<a class="site" href="${s.url}" target="_blank" rel="noopener">
+  <div class="t"><b>${esc(s.name)}${s.age?`<span class="age">${s.age}</span>`:''}</b><p>${esc(s.note)}</p></div>${ICON.out}</a>`).join('')).join('');
 
 /* ---------- jobs ---------- */
 const VAPID_PUBLIC = 'BMFMRpw4WzyoAWXD98qqkHSB_4v5sL41AG2l6zTfiKTTfH51jX4Fnp932DnQYN8u--cjgfLaszNZ4c7R1kVOZsc';
