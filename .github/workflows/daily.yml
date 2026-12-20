@@ -1,11 +1,11 @@
 name: Daily job search
 
-# Runs at 5pm UK time every day. GitHub schedules use UTC, so it starts at
-# 16:00 and 17:00 UTC and only carries on when it is 5pm in London
-# (16:00 UTC in summer time, 17:00 UTC in winter).
+# Runs once a day around late afternoon UK time (16:23 UTC = 4:23pm in winter,
+# 5:23pm in British Summer Time). Uses an off-peak minute and never skips if
+# GitHub's scheduler starts a little late.
 on:
   schedule:
-    - cron: '0 16,17 * * *'
+    - cron: '23 16 * * *'
   workflow_dispatch:   # lets you run it by hand from the Actions tab
     inputs:
       debug:
@@ -29,28 +29,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Is it 5pm in London?
-        id: time
-        run: |
-          hour=$(TZ=Europe/London date +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$hour" = "17" ]; then
-            echo "go=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "It is ${hour}:00 in London, so this run is skipped."
-          fi
-
       - uses: actions/checkout@v4
-        if: steps.time.outputs.go == 'yes'
 
       - uses: actions/setup-python@v5
-        if: steps.time.outputs.go == 'yes'
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: scripts/requirements.txt
 
       - name: Search for new jobs
-        if: steps.time.outputs.go == 'yes'
         env:
           DEBUG_STAGE: ${{ github.event.inputs.debug }}
         run: |
@@ -58,7 +45,6 @@ jobs:
           python scripts/collect.py
 
       - name: Save the list
-        if: steps.time.outputs.go == 'yes'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +53,6 @@ jobs:
           git push
 
       - name: Send phone alerts
-        if: steps.time.outputs.go == 'yes'
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}

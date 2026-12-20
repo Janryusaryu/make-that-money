@@ -120,7 +120,9 @@ ABROAD = (r'cruise|cruise ship|overseas|abroad|international tour|europe tour|\b
           r'ibiza|mallorca|majorca|disneyland paris|lithuania|latvia|estonia|poland|czech|hungary|romania|bulgaria|croatia|serbia|'
           r'slovenia|slovakia|sweden|norway|denmark|finland|iceland|india|thailand|brazil|south africa|nigeria|israel|morocco|'
           r'vilnius|riga|berlin|paris|madrid|barcelona|milan|rome|amsterdam|lisbon|prague|vienna|warsaw|budapest|dublin|'
-          r'new york|los angeles|las vegas|toronto|sydney|tokyo)\b')
+          r'new york|los angeles|las vegas|san francisco|chicago|boston|miami|seattle|atlanta|houston|dallas|philadelphia|' +
+          r'virginia|california|texas|florida|illinois|massachusetts|washington|oregon|colorado|ohio|pennsylvania|michigan|' +
+          r'toronto|sydney|tokyo)\b')
 
 MALE_ONLY = r'\b(male only|male (dancers?|performers?|actors?|models?) only|seeking (a )?male|for (a )?.{0,25}\bmale (dancer|performer|actor|model|singer|vocalist)\b|men only|boys only|playing age .{0,20}\bmale\b(?! and female))'
 NEVER_SHOW = r'\bnud(e|ity)\b|topless|lingerie|underwear|swimwear|adult content|\bxxx\b|\bglamour\b|onlyfans'
@@ -328,6 +330,8 @@ def pay_label(text):
 
 def region_of(where, text, international=False):
     hay = f'{where}\n{text}'
+    if international and find(ABROAD, hay):
+        return 'abroad'
     if find(LONDON, where) or find(ESSEX, where):
         return 'london-essex'
     if where and not find(r'various|nationwide|tbc|multiple|several|remote|online|united kingdom|\buk\b', where):
