@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-21T23:12+00:00",
+ "updated": "2026-12-22T21:38+00:00",
  "jobs": [
+  {
+   "id": "75dddd932fcf",
+   "title": "Pro Intensive with 2Faced Dance Company",
+   "company": "",
+   "place": "",
+   "region": "uk",
+   "types": [
+    "Dance"
+   ],
+   "age": "Check age",
+   "pay": "£200",
+   "closing": "",
+   "source": "Au-di-tions (UK Dance)",
+   "url": "https://au-di-tions.com/pro-intensive-with-2faced-dance-company/",
+   "found": "2026-12-22",
+   "flags": []
+  },
+  {
+   "id": "74a2f739bb43",
+   "title": "In the in-between…how to survive between dance contracts",
+   "company": "",
+   "place": "",
+   "region": "london-essex",
+   "types": [
+    "Dance"
+   ],
+   "age": "Check age",
+   "pay": "Paid",
+   "closing": "",
+   "source": "Au-di-tions (UK Dance)",
+   "url": "https://au-di-tions.com/in-the-in-betweenhow-to-survive-between-dance-contracts/",
+   "found": "2026-12-22",
+   "flags": []
+  },
   {
    "id": "1048bff40831",
    "title": "Music Video Ensemble",
@@ -179,23 +213,6 @@
    "flags": []
   },
   {
-   "id": "71186dee4113",
-   "title": "Santa - Farnham",
-   "company": "",
-   "place": "Surrey, United Kingdom",
-   "region": "uk",
-   "types": [
-    "Performing"
-   ],
-   "age": "18+",
-   "pay": "£127.50",
-   "closing": "2026-12-21",
-   "source": "Casting Callback",
-   "url": "https://castingcallback.com/job/26164/santa-farnham",
-   "found": "2026-12-20",
-   "flags": []
-  },
-  {
    "id": "afed0d5b4f8b",
    "title": "Rebel Immersive | 2027 Open Casting Call – Immersive Performers",
    "company": "",
@@ -337,6 +354,30 @@
   }
  ],
  "seen": [
+  "https://au-di-tions.com/adda-professional-training-program-in-barcelona/",
+  "https://au-di-tions.com/adda-summer-dance-intensive-2027-barcelona/",
+  "https://au-di-tions.com/aterballetto-auditions-2027-28/",
+  "https://au-di-tions.com/ballet-biarritz-audition-2027/",
+  "https://au-di-tions.com/being-illegal-1-a-personal-account-of-an-american-dancer-in-europe/",
+  "https://au-di-tions.com/dart-dsp-audition-10-month-professional-dance-program/",
+  "https://au-di-tions.com/geneva-dance-excellence-2027-ballet-intensive/",
+  "https://au-di-tions.com/how-not-to-end-up-in-my-trash-folder-or-gentle-suggestions-of-what-not-to-do-when-applying-for-an-audition/",
+  "https://au-di-tions.com/in-the-in-betweenhow-to-survive-between-dance-contracts/",
+  "https://au-di-tions.com/lets-all-dance-ballet-company-are-casting-male-identifying-dancers/",
+  "https://au-di-tions.com/london-summer-ballet-intensive-2025/",
+  "https://au-di-tions.com/marc-brew-company-is-seeking-versatile-disabled-and-non-disabled-scottish-based-dancers/",
+  "https://au-di-tions.com/opinion-public-cie-junior-audition/",
+  "https://au-di-tions.com/pro-intensive-with-2faced-dance-company/",
+  "https://au-di-tions.com/project-connect-uniting-the-conversation-between-what-has-happened-what-is-happening-and-what-is-going-to-happen-in-dance/",
+  "https://au-di-tions.com/rhiannon-faith-auditions-uk-2025/",
+  "https://au-di-tions.com/sappho-contemporary-dance-workshop/",
+  "https://au-di-tions.com/save-their-souls-the-importance-of-dance-and-the-arts-for-young-people/",
+  "https://au-di-tions.com/shaper-caper-is-looking-for-3-male-male-identifying-dancers/",
+  "https://au-di-tions.com/singapore-russian-masters-ballet-masterclass/",
+  "https://au-di-tions.com/szekesfehervar-ballet-theatre-is-seeking-dancers-for-the-2027-2028-season/",
+  "https://au-di-tions.com/tether-dance-project-audition/",
+  "https://au-di-tions.com/the-green-monster-dealing-with-the-ego-in-professional-dance/",
+  "https://au-di-tions.com/the-natashas-project-is-looking-for-a-female-identifying-dancer/",
   "https://castingcallback.com/job/26144/better-boxes-news-commercial",
   "https://castingcallback.com/job/26145/music-video-choir-extra",
   "https://castingcallback.com/job/26146/music-video-ensemble",
@@ -360,6 +401,8 @@
   "https://castingcallback.com/job/26176/sporting-talent-explainer",
   "https://castingcallback.com/job/26178/tomorrow-santa-performer-edinburgh",
   "https://castingcallback.com/job/26179/musical-three-grape-leaves",
+  "https://castingcallback.com/job/26185/ultra-x-nsy-digital-round-3-podcast",
+  "https://castingcallback.com/job/26186/beer-brand-commercial",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
@@ -397,6 +440,7 @@
   "https://dancingopportunities.com/international-ballet-audition-masterclass-2027-munich/",
   "https://dancingopportunities.com/international-casting-call-singers-dancers-summer-2027-greece/",
   "https://dancingopportunities.com/matsena-productions-kabel-open-audition/",
+  "https://dancingopportunities.com/national-choreographic-centre-ballet-biarritz-female-and-male-dancers/",
   "https://dancingopportunities.com/nuisis-zobop-call-for-dancers/",
   "https://dancingopportunities.com/of-curious-nature-audition-for-the-2027-2028-season/",
   "https://dancingopportunities.com/online-audition-mad-dance-theatre/",
@@ -439,6 +483,10 @@
   "https://jobs.thestage.co.uk/career/32583/assistant-stage-manager-book-cover-greater-london-london",
   "https://jobs.thestage.co.uk/career/32584/theatre-production-accountant-greater-london-london",
   "https://jobs.thestage.co.uk/career/32591/technical-manager-lilian-baylis-studio-events-greater-london-london",
+  "https://jobs.thestage.co.uk/career/32599/technician-lighting-sound-lx-city-edinburgh-edinburgh",
+  "https://jobs.thestage.co.uk/career/32603/deputy-head-sound-greater-london-london",
+  "https://jobs.thestage.co.uk/career/32604/deputy-head-stage-greater-london-london",
+  "https://jobs.thestage.co.uk/career/32607/stage-lx-the-popinjay-cavalier-greater-london-london",
   "https://onedanceuk.org/jobs/artistic-director-2",
   "https://onedanceuk.org/jobs/ballet-teacher-2",
   "https://onedanceuk.org/jobs/chair-of-the-board-of-trustees-1",
