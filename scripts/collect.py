@@ -65,6 +65,24 @@ SOURCES = [
         'international': True,
     },
     {
+        'name': 'Au-di-tions (UK Dance)',
+        'lists': [],
+        'rss': [
+            'https://au-di-tions.com/feed/',
+            'https://au-di-tions.com/tag/uk/feed/',
+            'https://au-di-tions.com/tag/london/feed/',
+        ],
+        'item': r'^https://au-di-tions\.com/[\w-]+/?$',
+        'performing_board': True,
+        'international': True,
+    },
+    {
+        'name': 'East London Dance',
+        'lists': ['https://www.eastlondondance.org/opportunities/'],
+        'item': r'^https://(www\.)?eastlondondance\.org/opportunities/[\w-]+/?$',
+        'performing_board': False,
+    },
+    {
         'name': 'One Dance UK',
         'lists': ['https://onedanceuk.org/jobs'],
         'item': r'^https://(www\.)?onedanceuk\.org/jobs/[\w-]+/?$',
@@ -320,7 +338,7 @@ def age_badge(text):
 def pay_label(text):
     if find(r'\bunpaid\b|expenses only|profit share|voluntary|no fee|for credit|tfp|time for print', text):
         return 'Unpaid'
-    m = re.search(r'£\s?\d[\d,]*(\.\d\d)?(\s?(-|to)\s?£?\d[\d,]*)?\s*(per|a|an|/)?\s*(hour|hr|day|week|wk|show|month|year|session)?', text, re.I)
+    m = re.search(r'£\s?\d[\d,]*(\.\d\d)?(?:\s?(?:-|to)\s?£?\d[\d,]*)?(?:\s*(?:per|a|an|/)\s*(?:hour|hr|day|week|wk|show|month|year|session)\b)?', text, re.I)
     if m:
         return re.sub(r'\s+', ' ', m.group(0)).strip()
     if find(r'\bpaid\b|equity|\bfee\b|competitive|salary|\bwage', text):
@@ -363,7 +381,7 @@ def read_advert(url, source, today):
     site = meta(soup, 'og:site_name')
     if not title or (site and title.strip().lower() == site.strip().lower()) or len(title) < 6:
         title = h1 or title
-    title = re.sub(r'\s*[|\-–]\s*(The Stage|The Place|One Dance UK|Arts Jobs|Casting Callback|Dancing Opportunities|Job)\b.*$', '', title, flags=re.I).strip()
+    title = re.sub(r'\s*[|\-–]\s*(The Stage|The Place|One Dance UK|Arts Jobs|Casting Callback|Dancing Opportunities|au-di-tions\.com|East London Dance|Job)\b.*$', '', title, flags=re.I).strip()
     company_hint = ld['company']
     place_hint = ld['where']
     if 'thestage.co.uk' in url and ' - ' in title:

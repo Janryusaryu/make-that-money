@@ -1,5 +1,5 @@
 // Make That Money: keeps the app working offline.
-const CACHE = 'mtm-v4';
+const CACHE = 'mtm-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'jspdf.min.js',
   'fonts/BebasNeue-400.woff2', 'fonts/Inter.woff2',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];

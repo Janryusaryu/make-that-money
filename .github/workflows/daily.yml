@@ -55,6 +55,7 @@ jobs:
       - name: Send phone alerts
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_API_SECRET: ${{ secrets.PUSH_API_SECRET }}
           PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
           TEST_ALERT: ${{ github.event.inputs.test_alert }}
         run: python scripts/notify.py

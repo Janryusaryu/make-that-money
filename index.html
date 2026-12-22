@@ -150,6 +150,13 @@ nav button.on{color:var(--white)}
 .about{background:var(--deep);border-radius:18px;padding:18px;margin-top:26px;font-size:15px}
 .about h2{font-size:28px;margin-bottom:6px}
 .about p{margin-top:8px;color:#F3E4E6}
+.about ul{margin:10px 0 0 18px;color:#F3E4E6}
+.about li{margin-top:8px}
+.kit-card{background:var(--deep);border-radius:14px;padding:14px;margin-top:12px}
+.kit-card h4{font-size:22px;margin-bottom:4px;color:#fff}
+.kit-box{background:#fff;color:var(--ink);border-radius:10px;padding:12px;font-size:13px;line-height:1.45;white-space:pre-wrap;max-height:180px;overflow:auto;margin-top:8px}
+.kit-list{margin:8px 0 0 18px;color:#F3E4E6;font-size:14px}
+.kit-list li{margin-top:6px}
 .code{background:#fff;color:var(--ink);border-radius:10px;padding:10px;font-size:11px;word-break:break-all;max-height:110px;overflow:auto;margin-top:8px;font-family:ui-monospace,monospace}
 .sheet p{color:#F3E4E6;font-size:15px;margin-top:6px}
 .sheet ol{margin:8px 0 0 20px;color:#F3E4E6;font-size:15px}
@@ -191,9 +198,19 @@ nav button.on{color:var(--white)}
   <div class="hd"><h1 class="disp">Good to check</h1></div>
   <div class="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-    <span>Trusted UK extras agencies, agents who take on new talent and casting sites worth checking yourself.</span>
+    <span>Free UK extras agencies, street casting teams, open book agents and casting sites worth checking yourself.</span>
   </div>
   <div id="sites"></div>
+  <section class="about">
+    <h2 class="disp">Beating the paywall safely</h2>
+    <p>You do not need an expensive subscription to get seen. Four legal ways UK performers go straight to the people hiring:</p>
+    <ul>
+      <li><b>Public preview check:</b> when a paid site locks the apply button, search the production company or casting director on Instagram or Google. Many post a free open email publicly.</li>
+      <li><b>Direct Instagram scouting:</b> London music video and commercial teams often post open calls on Instagram Stories first. Pin a short 30 second performance clip at the top of your profile.</li>
+      <li><b>Free and subsidised routes:</b> check Spotlight Bursaries, Equity Student or Graduate membership, and PMA cooperative agencies (lower commission, no upfront fees, direct Spotlight access).</li>
+      <li><b>Golden safety rule:</b> never pay an upfront fee to join an agency or audition. Always verify an agency on The PMA Directory first.</li>
+    </ul>
+  </section>
   <p class="foot">Prices and rules change, so check each site before you pay for anything.</p>
 </section>
 
@@ -217,6 +234,9 @@ nav button.on{color:var(--white)}
   <div class="two">
     <button class="btn" id="pdf">Save PDF</button>
     <button class="btn ln" id="png">Save PNG</button>
+  </div>
+  <div class="two">
+    <button class="btn ln" id="pitchKit">Pitch kit &amp; templates</button>
   </div>
   <p class="tip">Tap any box to edit it. Everything stays on this phone.</p>
   <div class="small">
@@ -277,14 +297,28 @@ const SITE_GROUPS = [
     items: [
       {name:'Casting Collective', url:'https://www.castingcollective.co.uk', note:'Major London TV and film extras agency. Free to register'},
       {name:'Universal Extras', url:'https://www.universalextras.co.uk', note:'Big UK database for films, streaming series and adverts around London. Free to join'},
+      {name:'Mad Dog 2020', url:'https://www.maddog2020casting.com', note:'Major UK film, TV and music promo supporting artist agency. Free app registration'},
       {name:'EP Casting Community', url:'https://www.epcastingcommunity.co.uk', note:'UK film and TV background work. Free profile with no prior agency needed'}
     ]
   },
   {
-    title: 'Agents for new and emerging talent',
-    note: 'Never pay an upfront fee to join an agency. Real UK agents only take commission (usually 10 to 15%) after you get paid for a job. Check each site for open books.',
+    title: 'Street casting & direct open calls (free)',
+    note: 'A huge chunk of UK music videos, brand shoots, commercials and stage work skips paid boards completely. Check these casting teams and London dance hubs directly.',
     items: [
-      {name:'The PMA Directory', url:'https://thepma.com', note:'Official list of vetted UK talent agents. Use this to check any agency is genuine'},
+      {name:'Road Casting', url:'https://www.roadcasting.co', note:'London street casting for music videos, commercials and fresh faces. Free open calls'},
+      {name:'MXM Casting', url:'https://www.mxmcasting.com', note:'London street casting for TV adverts, brand shoots and real talent. Free to submit'},
+      {name:'Kharmel Cochrane Casting', url:'https://www.kharmelcochrane.com', note:'Award winning UK film, TV and music video casting office. Posts open street calls on social media'},
+      {name:'Disney Auditions', url:'https://www.disneyauditions.com', note:'Major employer of emerging UK dancers and performers. Holds free open calls in London'},
+      {name:'Crossroads Pantomimes', url:'https://www.pantomime.com', note:'Largest UK pantomime producer. Holds open dancer and ensemble auditions each year'},
+      {name:'Pineapple Dance Studios', url:'https://www.pineapple.uk.com', note:'Covent Garden hub where commercial choreographers, tours and West End teams host open auditions'},
+      {name:'Base Dance Studios', url:'https://www.basedancestudios.com', note:'Vauxhall commercial dance studio used regularly for UK music video and tour open calls'}
+    ]
+  },
+  {
+    title: 'Agents for new and emerging talent',
+    note: 'Never pay an upfront fee to join an agency. Real UK agents only take commission (usually 10 to 15%) after you get paid. Peak UK open book months are January and September, and PMA cooperative agencies also offer lower commission routes.',
+    items: [
+      {name:'The PMA Directory', url:'https://thepma.com', note:'Official list of vetted UK talent agents and cooperative agencies. Use this to check any agency is genuine'},
       {name:'Agent Sharpe', url:'https://www.sharpeacademy.co.uk', note:'London and Middlesex. Dancers, singers and actors. Welcomes emerging talent during open book windows'},
       {name:'Freedom Talent Agency', url:'https://www.freedomtalentagency.com', note:'London based. Supportive agency for newer musical theatre and screen performers'},
       {name:'Fusion Management', url:'https://www.fusionmng.com', note:'London and South East. Commercial dancers and all round performers for music videos, TV and live shows'},
@@ -299,7 +333,7 @@ const SITE_GROUPS = [
     items: [
       {name:'Casting Callback', url:'https://castingcallback.com/uk/jobs-actors', note:'Free UK acting, theatre, commercial and film castings. Also tracked in this app'},
       {name:'Mandy', url:'https://www.mandy.com/uk/jobs/dancers', note:'Dance and acting. Free to join, most applying is paid. Under 18s use Mandy Kids'},
-      {name:'Spotlight', url:'https://www.spotlight.com', note:'Main UK casting site. Under 18s need an agent'},
+      {name:'Spotlight', url:'https://www.spotlight.com', note:'Main UK casting site. Under 18s need an agent. Check Spotlight Bursaries for subsidised access'},
       {name:'StarNow', url:'https://www.starnow.com', note:'Extras, adverts and more', age:'18+'},
       {name:'Backstage UK', url:'https://www.backstage.com/uk/', note:'UK castings. Membership needed to apply'},
       {name:'Open Auditions UK', url:'https://www.openauditions.uk', note:'Free open calls by email. Sign up to get them'}
@@ -420,48 +454,71 @@ document.addEventListener('click', e=>{
 });
 
 /* ---------- job alerts ---------- */
+const PUSH_API = 'https://mtm-push.waggingarounddagenham.workers.dev';
 function b64ToBytes(b){ const p='='.repeat((4-b.length%4)%4); const s=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(s,c=>c.charCodeAt(0)); }
 const isStandalone = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 function alertsOn(){ try { return !!localStorage.getItem('mtm-push'); } catch(e){ return false; } }
 function paintBell(){ $('#bell').classList.toggle('on', alertsOn()); }
-function showCode(code){
+function showAlertsOn(){
   const sh=openSheet(`<h3 class="disp">Alerts are on</h3>
-    <p>You'll get a message when new London and Essex jobs come in at 5pm.</p>
-    <p><b>One last step:</b> copy this code and send it to the person who set up the app. They add it once, and then the alerts start.</p>
-    <div class="code">${esc(code)}</div>
-    <div class="two"><button class="btn" id="cpCode">Copy code</button></div>
+    <p>You will get a phone alert at 5pm whenever new London and Essex jobs arrive.</p>
+    <p style="font-size:13px;color:var(--soft)">Only an anonymous alert token is stored. Your profile, headshot and CV never leave this phone.</p>
+    <div class="two"><button class="btn ln" data-cancel>Done</button></div>
     <button class="del" id="offAlerts" style="color:var(--line)">Turn alerts off</button>`, ()=>{});
-  sh.querySelector('#cpCode').onclick=()=>{ (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(()=>toast('Code copied'), ()=>fallbackCopy(code,()=>toast('Code copied'))); };
-  sh.querySelector('#offAlerts').onclick=async()=>{ try{ const reg=await navigator.serviceWorker.ready; const sub=await reg.pushManager.getSubscription(); if(sub) await sub.unsubscribe(); }catch(e){} try{localStorage.removeItem('mtm-push')}catch(e){} paintBell(); closeSheet(); toast('Alerts off'); };
+  sh.querySelector('#offAlerts').onclick=async()=>{
+    let ep='';
+    try{
+      const saved=JSON.parse(localStorage.getItem('mtm-push')||'{}');
+      ep=saved.endpoint||'';
+    }catch(e){}
+    try{
+      const reg=await navigator.serviceWorker.ready;
+      const sub=await reg.pushManager.getSubscription();
+      if(sub){ ep=ep||sub.endpoint; await sub.unsubscribe(); }
+    }catch(e){}
+    if(ep){ fetch(PUSH_API+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:ep})}).catch(()=>{}); }
+    try{ localStorage.removeItem('mtm-push'); }catch(e){}
+    paintBell(); closeSheet(); toast('Alerts turned off');
+  };
 }
 $('#bell').onclick = () => {
-  const saved = (()=>{try{return localStorage.getItem('mtm-push')}catch(e){return null}})();
-  if (saved) return showCode(saved);
+  if (alertsOn()) return showAlertsOn();
   const sh=openSheet(`<h3 class="disp">Job alerts</h3>
-    <p>For the safety of everyone who uses this app, and their data, alerts are only set up for the owner's phone.</p>
-    <p><b>Tip:</b> add a daily reminder to your phone's calendar so you remember to check the app when new jobs arrive at 5pm.</p>
-    <div class="two"><a class="btn" href="daily-reminder.ics" style="text-decoration:none">Add 5pm reminder</a></div>
-    <button class="del" id="ownerAlerts" style="color:var(--line)">I'm the owner: set up alerts on this phone</button>`, ()=>{});
-  sh.querySelector('#ownerAlerts').onclick=()=>{ startAlerts(); };
+    <p>Get a phone alert at 5pm whenever new London and Essex jobs arrive. No account needed.</p>
+    <p style="font-size:13px;color:var(--soft)">Only an anonymous alert token is saved, never your profile or CV.</p>
+    <div class="two"><button class="btn" id="onAlerts">Turn alerts on</button></div>
+    <a class="del" href="daily-reminder.ics" style="display:block;text-align:center;text-decoration:none;color:var(--line)">Or add a 5pm calendar reminder</a>`, ()=>{});
+  sh.querySelector('#onAlerts').onclick=()=>{ startAlerts(sh.querySelector('#onAlerts')); };
 };
-async function startAlerts(){
+async function startAlerts(btn){
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
     if (/iPhone|iPad/.test(navigator.userAgent) && !isStandalone()) {
-      openSheet(`<h3 class="disp">Add the app first</h3><p>iPhones only send alerts to apps on the Home Screen.</p>
+      openSheet(`<h3 class="disp">Add the app first</h3><p>iPhones only send alerts to apps saved on the Home Screen.</p>
         <ol><li>Tap the Share button in Safari</li><li>Tap <b>Add to Home Screen</b></li><li>Open the app from its new icon and tap the bell again</li></ol>
         <div class="two"><button class="btn" data-cancel>Got it</button></div>`, ()=>{});
-    } else toast('This phone can\'t get alerts');
+    } else toast('This browser cannot receive alerts');
     return;
   }
+  if(btn){ btn.disabled=true; btn.textContent='Turning on...'; }
   try {
     const perm = await Notification.requestPermission();
-    if (perm !== 'granted') { toast('Alerts not allowed'); return; }
+    if (perm !== 'granted') { toast('Alerts not allowed'); if(btn){btn.disabled=false;btn.textContent='Turn alerts on';} return; }
     const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(VAPID_PUBLIC)});
-    const code = JSON.stringify(sub);
-    try { localStorage.setItem('mtm-push', code); } catch(e){}
-    paintBell(); showCode(code);
-  } catch(e) { toast('Could not turn on alerts'); }
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(VAPID_PUBLIC)});
+    const jsonSub = sub.toJSON();
+    const res = await fetch(PUSH_API+'/subscribe', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(jsonSub)
+    });
+    if (!res.ok) throw new Error('Subscribe failed');
+    try { localStorage.setItem('mtm-push', JSON.stringify(jsonSub)); } catch(e){}
+    paintBell(); closeSheet(); toast('Alerts are on!');
+  } catch(e) {
+    toast('Could not turn on alerts');
+    if(btn){ btn.disabled=false; btn.textContent='Turn alerts on'; }
+  }
 }
 
 /* ---------- profile render ---------- */
@@ -666,6 +723,80 @@ $('#pdf').onclick=()=>{
   share(blob, fileName('pdf'), ()=>download(blob, fileName('pdf')));
 };
 $('#pvClose').onclick=()=>$('#pv').classList.remove('on');
+
+/* ---------- pitch kit ---------- */
+function copyRaw(text, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast(msg), ()=>fallbackCopy(text, ()=>toast(msg)));
+  } else fallbackCopy(text, ()=>toast(msg));
+}
+function openPitchKit(){
+  const who = P.name || '[Your Name]';
+  const roles = (P.badges && P.badges.length) ? P.badges.join(', ') : 'Dancer and Performer';
+  const base = P.location || 'London / Essex';
+  const stats = [P.age ? `Age: ${P.age}` : '', P.height ? `Height: ${P.height}` : '', `Based: ${base}`].filter(Boolean).join(' | ');
+  const reel = P.showreel ? `Showreel / clips: ${P.showreel}` : 'Showreel / clips: [Paste unlisted YouTube, Vimeo or Instagram link]';
+  const contact = P.contact ? P.contact.replace(/\n+/g, ' | ') : '[Your email and phone]';
+
+  const agentMail = `Subject: Representation enquiry: ${who} (${roles})
+
+Hi [Agency Name] team,
+
+I hope you are well. I am a ${roles.toLowerCase()} based in ${base}, and I would love to be considered for your books when you are taking on emerging talent.
+
+${stats}
+${reel}
+
+I have attached my headshot and performer CV. Thank you for your time and I would love to hear from you if you are holding open book meetings.
+
+Best wishes,
+${who}
+${contact}`;
+
+  const castMail = `Subject: Submission: [Role / Project Name] (${who})
+
+Hi [Casting Director / Team],
+
+Please find my details below for [Role / Project Name]:
+
+Name: ${who}
+Skills: ${roles}
+${stats}
+${reel}
+
+Headshot and CV attached. I am available for the listed dates and happy to send a quick self tape if needed.
+
+Best wishes,
+${who}
+${contact}`;
+
+  const sh = openSheet(`<h3 class="disp">Pitch kit &amp; templates</h3>
+    <p>Filled in automatically from your Profile. Edit anything in brackets before sending.</p>
+    <div class="kit-card">
+      <h4 class="disp">Agent open books email</h4>
+      <div class="kit-box">${esc(agentMail)}</div>
+      <div class="two"><button class="btn" id="cpAgent">Copy agent email</button></div>
+    </div>
+    <div class="kit-card">
+      <h4 class="disp">Direct casting / open call email</h4>
+      <div class="kit-box">${esc(castMail)}</div>
+      <div class="two"><button class="btn" id="cpCast">Copy casting email</button></div>
+    </div>
+    <div class="kit-card">
+      <h4 class="disp">Self tape &amp; safety checklist</h4>
+      <ul class="kit-list">
+        <li>Film horizontally (landscape) facing a window or bright light, against a plain wall.</li>
+        <li>Keep your intro slate under 10 seconds: name, height, location and agency (or independent).</li>
+        <li>Upload clips as an unlisted YouTube or Vimeo link so casting teams never have to download huge files.</li>
+        <li>Always attach your PDF CV and 1 clear, natural headshot (no heavy filters).</li>
+        <li>Never pay an upfront fee to join an agency or attend an audition.</li>
+      </ul>
+    </div>
+    <div class="two"><button class="btn ln" data-cancel>Close</button></div>`, ()=>{});
+  sh.querySelector('#cpAgent').onclick=()=>copyRaw(agentMail, 'Agent email copied');
+  sh.querySelector('#cpCast').onclick=()=>copyRaw(castMail, 'Casting email copied');
+}
+$('#pitchKit').onclick=openPitchKit;
 
 /* ---------- backup ---------- */
 $('#backup').onclick=()=>{
