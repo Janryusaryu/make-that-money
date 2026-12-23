@@ -360,9 +360,6 @@ def age_badge(text):
 def pay_label(text):
     if find(r'\bunpaid\b|expenses only|profit share|voluntary|no fee|for credit|tfp|time for print', text):
         return 'Unpaid'
-<<<<<<< Updated upstream
-    m = re.search(r'£\s?\d[\d,]*(\.\d\d)?(?:\s?(?:-|to)\s?£?\d[\d,]*)?(?:\s*(?:per|a|an|/)\s*(?:hour|hr|day|week|wk|show|month|year|session)\b)?', text, re.I)
-=======
     m = re.search(
         r'£\s?\d+(?:,\d{3})*(?:\.\d{1,2})?'
         r'(?:\s?(?:[-–]|to)\s?£?\s?\d+(?:,\d{3})*(?:\.\d{1,2})?)?'
@@ -370,7 +367,6 @@ def pay_label(text):
         r'(?:hour|hr|day|week|wk|show|month|year|session|shoot|buyout|role|performance|rehearsal|flat(?:\s+fee)?|fee|gig|project|episode|shift)\b)?',
         text, re.I,
     )
->>>>>>> Stashed changes
     if m:
         return re.sub(r'\s+', ' ', m.group(0)).strip(' ,.;:/-')
     if find(r'\bpaid\b|equity|\bfee\b|competitive|salary|\bwage', text):
