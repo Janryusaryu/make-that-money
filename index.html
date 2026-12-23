@@ -90,6 +90,22 @@ nav button.on{color:var(--white)}
 .age.f{background:var(--red);color:#fff}
 .grp{font-size:22px;color:#fff;margin:20px 0 6px;letter-spacing:.03em}
 .grp-note{font-size:14px;color:var(--line);margin-bottom:12px}
+.kit{background:var(--deep);border-radius:18px;padding:16px;margin:14px 0 8px}
+.kit-h{font-size:26px;color:#fff;line-height:1.05;margin-bottom:4px}
+.kit-sub{font-size:14px;color:var(--line);margin-bottom:12px}
+.kit-box{background:#fff;color:var(--ink);border-radius:14px;padding:14px}
+.kit-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kit-top b{font-size:15px;font-weight:700}
+.kit-cp{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;transition:background .15s}
+.kit-cp svg{width:15px;height:15px}
+.kit-cp.done{background:#1f7a45}
+.kit-mail{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.48;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-top:10px;padding-top:10px;border-top:1px solid #EFE4E6}
+.kit-lbl{display:block;font-size:15px;font-weight:700;color:#fff;margin:14px 0 8px}
+.kit-list{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14px;color:#F3E4E6}
+.kit-list li{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.kit-list svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--bulb)}
+.kit-safe{background:#FFF1DD;color:#5a3500;border-radius:10px;padding:9px 11px;font-size:13px;margin-top:12px;display:flex;gap:8px;line-height:1.4}
+.kit-safe svg{flex:none;width:18px;height:18px;margin-top:1px}
 .foot{font-size:12px;color:var(--soft);margin-top:12px;text-align:center}
 
 /* placeholders */
@@ -302,8 +318,14 @@ const SITE_GROUPS = [
     ]
   },
   {
+<<<<<<< Updated upstream
     title: 'Street casting & direct open calls (free)',
     note: 'A huge chunk of UK music videos, brand shoots, commercials and stage work skips paid boards completely. Check these casting teams and London dance hubs directly.',
+=======
+    title: 'Agents for new and emerging talent',
+    kit: true,
+    note: 'Never pay an upfront fee to join an agency. Real UK agents only take commission (usually 10 to 15%) after you get paid for a job. Check each site for open books.',
+>>>>>>> Stashed changes
     items: [
       {name:'Road Casting', url:'https://www.roadcasting.co', note:'London street casting for music videos, commercials and fresh faces. Free open calls'},
       {name:'MXM Casting', url:'https://www.mxmcasting.com', note:'London street casting for TV adverts, brand shoots and real talent. Free to submit'},
@@ -337,6 +359,14 @@ const SITE_GROUPS = [
       {name:'StarNow', url:'https://www.starnow.com', note:'Extras, adverts and more', age:'18+'},
       {name:'Backstage UK', url:'https://www.backstage.com/uk/', note:'UK castings. Membership needed to apply'},
       {name:'Open Auditions UK', url:'https://www.openauditions.uk', note:'Free open calls by email. Sign up to get them'}
+    ]
+  },
+  {
+    title: 'London dance hubs',
+    note: 'Worth checking directly from time to time. These pages link out to open calls and performer programmes that do not use standard job feeds.',
+    items: [
+      {name:'Pineapple Dance Studios', url:'https://www.pineapple.uk.com/pages/auditions', note:'Covent Garden studio audition board. Often lists open calls for cruise lines, theme parks and live shows'},
+      {name:'Sadler\'s Wells Take Part', url:'https://www.sadlerswells.com/take-part/', note:'London dance house programmes, youth companies and emerging artist opportunities'}
     ]
   }
 ];
@@ -384,9 +414,79 @@ function fitLogo(){
 if(document.fonts&&document.fonts.load){ Promise.all([document.fonts.load("400 58px 'Bebas Neue'"),document.fonts.load("600 16px Inter")]).then(fitLogo,fitLogo); } else fitLogo();
 
 /* ---------- good to check ---------- */
+const OUTREACH_EMAIL = [
+  'Subject: Representation enquiry: [Your name] (Dance, Acting and Commercial)',
+  '',
+  'Hello [Agency name] team,',
+  '',
+  'My name is [Your name] and I am an emerging performer based in [London / Essex]. I am writing to introduce myself as I would love to be considered for representation whenever your books are open.',
+  '',
+  'I am focused on dance, acting, commercial and extras work, and I bring strong energy, reliability and a real willingness to learn on set and in the studio.',
+  '',
+  'Key details:',
+  'Age / playing age: [Age or playing age]',
+  'Height: [Height]',
+  'Location: [London / Essex]',
+  'CV / Spotlight: [Spotlight or CV link]',
+  'Showreel / dance clip: [Showreel or dance clip link]',
+  '',
+  'I have also attached a natural headshot and a full length photo for your reference. Thank you so much for your time, and I would love to hear from you if you think I could be a good fit for your roster.',
+  '',
+  'Warm regards,',
+  '[Your name]'
+].join('\n');
+
+const OUTREACH_CHECKLIST = [
+  'Natural headshot (clear lighting, minimal makeup, plain background)',
+  'Full length photo (clean, relaxed posture)',
+  'Short showreel or 60 second self tape / dance clip (unlisted YouTube or Vimeo link)',
+  'Spotlight link or one page performing CV'
+];
+
+function agentKitHTML(){
+  const safeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>';
+  return `<section class="kit" aria-label="Agent outreach kit">
+    <h3 class="disp kit-h">Agent outreach kit</h3>
+    <p class="kit-sub">Ready to message an agency when their books open? Copy this template, fill in the brackets, and attach the items below.</p>
+    <div class="kit-box">
+      <div class="kit-top">
+        <b>Outreach email template</b>
+        <button type="button" class="kit-cp" id="copyOutreach">${ICON.copy}<span>Copy email</span></button>
+      </div>
+      <pre class="kit-mail" id="outreachText">${esc(OUTREACH_EMAIL)}</pre>
+    </div>
+    <b class="kit-lbl">Submission checklist</b>
+    <ul class="kit-list">${OUTREACH_CHECKLIST.map(item => `<li>${ICON.tick}<span>${esc(item)}</span></li>`).join('')}</ul>
+    <div class="kit-safe">${safeIcon}<span><b>Safety reminder:</b> legitimate UK agents work on commission (typically 10% to 20%) and never ask for upfront registration or joining fees.</span></div>
+  </section>`;
+}
+
 $('#sites').innerHTML = SITE_GROUPS.map(g => `<h2 class="disp grp">${esc(g.title)}</h2><p class="grp-note">${esc(g.note)}</p>` +
   g.items.map(s => `<a class="site" href="${s.url}" target="_blank" rel="noopener">
-  <div class="t"><b>${esc(s.name)}${s.age?`<span class="age">${s.age}</span>`:''}</b><p>${esc(s.note)}</p></div>${ICON.out}</a>`).join('')).join('');
+  <div class="t"><b>${esc(s.name)}${s.age?`<span class="age">${s.age}</span>`:''}</b><p>${esc(s.note)}</p></div>${ICON.out}</a>`).join('') +
+  (g.kit ? agentKitHTML() : '')).join('');
+
+let outreachT;
+const copyOutreachBtn = $('#copyOutreach');
+if (copyOutreachBtn){
+  copyOutreachBtn.onclick = () => {
+    const done = () => {
+      copyOutreachBtn.classList.add('done');
+      copyOutreachBtn.innerHTML = `${ICON.tick}<span>Copied!</span>`;
+      toast('Email template copied');
+      clearTimeout(outreachT);
+      outreachT = setTimeout(() => {
+        copyOutreachBtn.classList.remove('done');
+        copyOutreachBtn.innerHTML = `${ICON.copy}<span>Copy email</span>`;
+      }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(OUTREACH_EMAIL).then(done, () => fallbackCopy(OUTREACH_EMAIL, done));
+    } else {
+      fallbackCopy(OUTREACH_EMAIL, done);
+    }
+  };
+}
 
 /* ---------- jobs ---------- */
 const VAPID_PUBLIC = 'BMFMRpw4WzyoAWXD98qqkHSB_4v5sL41AG2l6zTfiKTTfH51jX4Fnp932DnQYN8u--cjgfLaszNZ4c7R1kVOZsc';

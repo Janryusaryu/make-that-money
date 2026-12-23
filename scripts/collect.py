@@ -111,9 +111,25 @@ STRONG = (r'audition|casting|open call for (dancers|performers|actors|models)|ca
           r'(dancers?|performers?|actors?|actress(es)?|models?|singers?|extras|supporting artists?|background artists?) (wanted|needed|required)|'
           r'(seeking|looking for|recruiting) .{0,40}(dancers?|performers?|actors?|actress(es)?|models?)|'
           r'\b(paid|professional) (role|job|contract|engagement)|music video|showreel|self[- ]tape')
-NOT_A_JOB = (r'\b(workshop|class(es)?|jam|jams|funding|funder|grant|bursary|residenc(y|ies)|studio (space|sessions?)|'
-             r'subscription|symposium|course|conference|training programme|webinar|networking|exhibition|'
+NOT_A_JOB = (r'\b(class(es)?|jam|jams|funding|funder|grant|bursary|residenc(y|ies)|studio (space|sessions?)|'
+             r'subscription|symposium|conference|webinar|networking|exhibition|'
              r'commission|volunteers?|internship|mentoring|talk|q&a)\b')
+EDITORIAL = (r'\b(how to survive|how not to|survive between|personal account|dealing with|'
+             r'the importance of|tips for|advice|opinion|podcast|interview|'
+             r'what it\'?s like to|lessons (i )?learned|my journey|a guide to|guide to)\b')
+EDITORIAL_URL = r'/(blog|advice|editorial|opinion|podcast|articles?|interviews?)/'
+TRAINING = (r'\b((pro|summer|winter|spring|dance|ballet|contemporary|theatre|acting)\s+intensive|intensive|'
+            r'masterclass(es)?|workshops?|retreats?|summer schools?|training program(me)?s?|courses?)\b')
+HIRING_FOR_TRAINING = (
+    r'\b(hiring|recruiting)\s+(?:\w+\s+){0,4}(performers?|dancers?|actors?|actress(es)?|artists?|teachers?|tutors?|facilitators?|instructors?)\b|'
+    r'\b(casting|seeking|looking for)\s+(?:\w+\s+){0,4}(paid\s+(performers?|dancers?|actors?|actress(es)?|artists?)|teachers?|tutors?|facilitators?|instructors?)\b|'
+    r'\bpaid\s+(performer|dancer|actor|artist|role|contract|engagement|workshop|r&d)\b'
+)
+CHARGING_PARTICIPANTS = (
+    r'\b(tuition|course fee|workshop fee|intensive fee|participation fee|early bird|'
+    r'book your (place|spot|ticket)|buy tickets?|tickets?\s*[:\-]?\s*£|cost\s*[:\-]?\s*£|price\s*[:\-]?\s*£|'
+    r'£\s?\d+(?:,\d{3})*(?:\.\d{1,2})?\s*(?:per person|for the (?:week|weekend|course|workshop|intensive|retreat)|to attend|per participant))\b'
+)
 STAFF = (r'\b(manager|officer|co-?ordinator|administrator|assistant producer|producer|technician|marketing|finance|'
          r'fundrais|trustee|director of|head of|box office|front of house|usher|bar staff|teacher|tutor|lecturer|'
          r'facilitator|stage manager|lighting|sound engineer|wardrobe|costume maker|receptionist|crew|accountant|'
@@ -142,7 +158,13 @@ ABROAD = (r'cruise|cruise ship|overseas|abroad|international tour|europe tour|\b
           r'virginia|california|texas|florida|illinois|massachusetts|washington|oregon|colorado|ohio|pennsylvania|michigan|' +
           r'toronto|sydney|tokyo)\b')
 
-MALE_ONLY = r'\b(male only|male (dancers?|performers?|actors?|models?) only|seeking (a )?male|for (a )?.{0,25}\bmale (dancer|performer|actor|model|singer|vocalist)\b|men only|boys only|playing age .{0,20}\bmale\b(?! and female))'
+MALE_ONLY = (
+    r'\b(male only|male (dancers?|performers?|actors?|models?) only|seeking (a )?male|'
+    r'for (a )?.{0,25}\bmale (dancer|performer|actor|model|singer|vocalist)\b|'
+    r'men only|boys only|playing age .{0,20}\bmale\b(?! and female)|'
+    r'(role of|play(ing)?|cast(ing)?|seeking|looking for|hiring|recruiting)\s+(a\s+)?(santa(\s+claus)?|father christmas)\b)'
+)
+MALE_ONLY_TITLE = r'\b(santa(?!\s+(?:monica|barbara|cruz|fe|clara|ana|rosa|maria))|father christmas)\b'
 NEVER_SHOW = r'\bnud(e|ity)\b|topless|lingerie|underwear|swimwear|adult content|\bxxx\b|\bglamour\b|onlyfans'
 
 WARNINGS = [
@@ -338,9 +360,19 @@ def age_badge(text):
 def pay_label(text):
     if find(r'\bunpaid\b|expenses only|profit share|voluntary|no fee|for credit|tfp|time for print', text):
         return 'Unpaid'
+<<<<<<< Updated upstream
     m = re.search(r'£\s?\d[\d,]*(\.\d\d)?(?:\s?(?:-|to)\s?£?\d[\d,]*)?(?:\s*(?:per|a|an|/)\s*(?:hour|hr|day|week|wk|show|month|year|session)\b)?', text, re.I)
+=======
+    m = re.search(
+        r'£\s?\d+(?:,\d{3})*(?:\.\d{1,2})?'
+        r'(?:\s?(?:[-–]|to)\s?£?\s?\d+(?:,\d{3})*(?:\.\d{1,2})?)?'
+        r'(?:(?:\s+(?:(?:per|a|an)\s+|/\s*)?|\s*/\s*)'
+        r'(?:hour|hr|day|week|wk|show|month|year|session|shoot|buyout|role|performance|rehearsal|flat(?:\s+fee)?|fee|gig|project|episode|shift)\b)?',
+        text, re.I,
+    )
+>>>>>>> Stashed changes
     if m:
-        return re.sub(r'\s+', ' ', m.group(0)).strip()
+        return re.sub(r'\s+', ' ', m.group(0)).strip(' ,.;:/-')
     if find(r'\bpaid\b|equity|\bfee\b|competitive|salary|\bwage', text):
         return 'Paid'
     return ''
@@ -409,18 +441,28 @@ def read_advert(url, source, today):
 def assess(ad, source, today):
     t = ad['text']
     title_l = low(ad['title'])
+    url_l = low(ad['url'])
+    url_slug = re.sub(r'[-_]+', ' ', url_l)
     if find(NEVER_SHOW, t):
         return None, 'not suitable'
+    if find(EDITORIAL, title_l) or find(EDITORIAL, url_slug) or find(EDITORIAL_URL, url_l):
+        return None, 'editorial or advice article'
     if source['performing_board']:
         # performer categories: the advert itself must still be about performers
         if not find(PERFORMER, low(ad['title']) + '\n' + t[:1500]):
             return None, 'not a performing job'
     elif not (find(STRONG, t) and find(PERFORMER, t)):
         return None, 'not a performing job'
+    if find(TRAINING, title_l) and not (find(HIRING_FOR_TRAINING, t) and not find(CHARGING_PARTICIPANTS, t)):
+        return None, 'workshop, course or intensive'
+    if find(CHARGING_PARTICIPANTS, t) and find(TRAINING, t[:1500]) and not find(r'\b(audition|casting)\b', title_l):
+        return None, 'paid workshop or training'
     if find(NOT_A_JOB, title_l) and not find(r'open audition|auditions? for|casting (for|call)', title_l):
         return None, 'not a job (class, funding or event)'
     if find(STAFF, title_l) and not find(r'audition|casting|dancer|performer|actor|actress|model', title_l):
         return None, 'staff role'
+    if find(MALE_ONLY_TITLE, title_l) and not find(r'\b(mrs\.?\s+claus|elf|elves|female|women|all genders|any gender)\b', title_l):
+        return None, 'male only'
     if find(MALE_ONLY, t) and not find(r'\bfemale|women|all genders|any gender', t):
         return None, 'male only'
     age = age_badge(t)
