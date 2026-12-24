@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-23T21:27+00:00",
+ "updated": "2026-12-24T21:24+00:00",
  "jobs": [
+  {
+   "id": "f591421776ca",
+   "title": "Social Ad, Physically Fit Talent",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Extras"
+   ],
+   "age": "Check age",
+   "pay": "",
+   "closing": "2027-01-04",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26197/social-ad-physically-fit-talent",
+   "found": "2026-12-24",
+   "flags": []
+  },
+  {
+   "id": "10e703786c09",
+   "title": "Automotive Content Shoot",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Acting"
+   ],
+   "age": "18+",
+   "pay": "£350",
+   "closing": "2027-01-10",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26196/automotive-content-shoot",
+   "found": "2026-12-24",
+   "flags": []
+  },
   {
    "id": "f22f9601dcc6",
    "title": "SuperMobile Social",
@@ -230,23 +264,6 @@
    "flags": []
   },
   {
-   "id": "27479587f956",
-   "title": "Santa - Havant",
-   "company": "",
-   "place": "Hampshire, United Kingdom",
-   "region": "uk",
-   "types": [
-    "Performing"
-   ],
-   "age": "18+",
-   "pay": "£210 per day",
-   "closing": "2026-12-23",
-   "source": "Casting Callback",
-   "url": "https://castingcallback.com/job/26163/santa-havant",
-   "found": "2026-12-20",
-   "flags": []
-  },
-  {
    "id": "afed0d5b4f8b",
    "title": "Rebel Immersive | 2027 Open Casting Call – Immersive Performers",
    "company": "",
@@ -388,6 +405,7 @@
   }
  ],
  "seen": [
+  "https://au-di-tions.com/9-month-international-dance-choreography-somatic-performance-program/",
   "https://au-di-tions.com/adda-professional-training-program-in-barcelona/",
   "https://au-di-tions.com/adda-summer-dance-intensive-2027-barcelona/",
   "https://au-di-tions.com/aterballetto-auditions-2027-28/",
@@ -395,6 +413,7 @@
   "https://au-di-tions.com/ballet-biarritz-audition-2027/",
   "https://au-di-tions.com/being-illegal-1-a-personal-account-of-an-american-dancer-in-europe/",
   "https://au-di-tions.com/dart-dsp-audition-10-month-professional-dance-program/",
+  "https://au-di-tions.com/equilibrio-dinamico-ensemble-ma-auditions/",
   "https://au-di-tions.com/geneva-dance-excellence-2027-ballet-intensive/",
   "https://au-di-tions.com/how-not-to-end-up-in-my-trash-folder-or-gentle-suggestions-of-what-not-to-do-when-applying-for-an-audition/",
   "https://au-di-tions.com/idea-2027-auditions/",
@@ -411,9 +430,11 @@
   "https://au-di-tions.com/shaper-caper-is-looking-for-3-male-male-identifying-dancers/",
   "https://au-di-tions.com/singapore-russian-masters-ballet-masterclass/",
   "https://au-di-tions.com/szekesfehervar-ballet-theatre-is-seeking-dancers-for-the-2027-2028-season/",
+  "https://au-di-tions.com/tanz-company-gervasi-is-looking-for-female-and-male-dancers-workshop-audition/",
   "https://au-di-tions.com/tether-dance-project-audition/",
   "https://au-di-tions.com/the-green-monster-dealing-with-the-ego-in-professional-dance/",
   "https://au-di-tions.com/the-natashas-project-is-looking-for-a-female-identifying-dancer/",
+  "https://au-di-tions.com/unusual-symptoms-theater-bremen-audition/",
   "https://castingcallback.com/job/26098/deceivers-host-immersive",
   "https://castingcallback.com/job/26144/better-boxes-news-commercial",
   "https://castingcallback.com/job/26145/music-video-choir-extra",
@@ -443,6 +464,9 @@
   "https://castingcallback.com/job/26189/supermobile-social",
   "https://castingcallback.com/job/26191/built-different",
   "https://castingcallback.com/job/26192/money-advice-charity-videos-presenter",
+  "https://castingcallback.com/job/26195/voiceover-finance-video",
+  "https://castingcallback.com/job/26196/automotive-content-shoot",
+  "https://castingcallback.com/job/26197/social-ad-physically-fit-talent",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
@@ -662,6 +686,16 @@
   "https://www.artsjobs.org.uk/jobs/88947",
   "https://www.artsjobs.org.uk/jobs/88948",
   "https://www.artsjobs.org.uk/jobs/88949",
+  "https://www.artsjobs.org.uk/jobs/88957",
+  "https://www.artsjobs.org.uk/jobs/89058",
+  "https://www.artsjobs.org.uk/jobs/89059",
+  "https://www.artsjobs.org.uk/jobs/89060",
+  "https://www.artsjobs.org.uk/jobs/89148",
+  "https://www.artsjobs.org.uk/jobs/89160",
+  "https://www.artsjobs.org.uk/jobs/89163",
+  "https://www.artsjobs.org.uk/jobs/89168",
+  "https://www.artsjobs.org.uk/jobs/89169",
+  "https://www.artsjobs.org.uk/jobs/89172",
   "https://www.eastlondondance.org/opportunities/creative-collective-2026/",
   "https://www.eastlondondance.org/opportunities/feed/",
   "https://www.eastlondondance.org/opportunities/studio-volunteers/"
