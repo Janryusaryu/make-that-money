@@ -517,7 +517,7 @@ function renderJobs(){
   const count = id => JOBS.filter(j => id==='all' || j.region===id).length;
   $('#regions').innerHTML = REGIONS.map(r=>`<button class="${r.id===region?'on':''}" data-region="${r.id}">${r.label}<span>${JOBS.length?count(r.id):''}</span></button>`).join('');
   $('#types').innerHTML = TYPE_LIST.map(t=>`<button class="${t===jtype?'on':''}" data-type="${t}">${t}</button>`).join('');
-  $('#updated').textContent = UPDATED ? 'Last checked ' + new Date(UPDATED).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + '. New jobs arrive daily at 5pm.' : 'New jobs arrive daily at 5pm.';
+  $('#updated').textContent = UPDATED ? 'Last checked ' + new Date(UPDATED).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) + '. New jobs arrive daily (usually by evening).' : 'New jobs arrive daily (usually by evening).';
   const list = JOBS.filter(j => (region==='all' || j.region===region) && (jtype==='All' || (j.types||[]).includes(jtype)));
   $('#jobs').innerHTML = list.length ? list.map(jobCard).join('') :
     `<div class="empty"><h2 class="disp">${JOBS.length ? 'Nothing here yet' : 'First search coming soon'}</h2><p>${JOBS.length ? 'Try another area or type, or check back after 5pm.' : 'Jobs will show here after the next 5pm search.'}</p></div>`;
