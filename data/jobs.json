@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:25+00:00",
+ "updated": "2026-12-26T05:36+00:00",
  "jobs": [
   {
    "id": "f591421776ca",
@@ -70,40 +70,6 @@
    "flags": []
   },
   {
-   "id": "75dddd932fcf",
-   "title": "Pro Intensive with 2Faced Dance Company",
-   "company": "",
-   "place": "",
-   "region": "uk",
-   "types": [
-    "Dance"
-   ],
-   "age": "Check age",
-   "pay": "£200",
-   "closing": "",
-   "source": "Au-di-tions (UK Dance)",
-   "url": "https://au-di-tions.com/pro-intensive-with-2faced-dance-company/",
-   "found": "2026-12-22",
-   "flags": []
-  },
-  {
-   "id": "74a2f739bb43",
-   "title": "In the in-between…how to survive between dance contracts",
-   "company": "",
-   "place": "",
-   "region": "london-essex",
-   "types": [
-    "Dance"
-   ],
-   "age": "Check age",
-   "pay": "Paid",
-   "closing": "",
-   "source": "Au-di-tions (UK Dance)",
-   "url": "https://au-di-tions.com/in-the-in-betweenhow-to-survive-between-dance-contracts/",
-   "found": "2026-12-22",
-   "flags": []
-  },
-  {
    "id": "1048bff40831",
    "title": "Music Video Ensemble",
    "company": "",
@@ -116,7 +82,7 @@
     "Music video"
    ],
    "age": "18+",
-   "pay": "£250 a",
+   "pay": "£250",
    "closing": "2027-01-07",
    "source": "Casting Callback",
    "url": "https://castingcallback.com/job/26146/music-video-ensemble",
@@ -205,7 +171,7 @@
     "Acting"
    ],
    "age": "18+",
-   "pay": "£400 a",
+   "pay": "£400",
    "closing": "2027-01-24",
    "source": "Casting Callback",
    "url": "https://castingcallback.com/job/26152/training-video",
@@ -222,7 +188,7 @@
     "Acting"
    ],
    "age": "Check age",
-   "pay": "£500 a",
+   "pay": "£500",
    "closing": "2027-01-18",
    "source": "Casting Callback",
    "url": "https://castingcallback.com/job/26166/tourism-campaign",
@@ -256,7 +222,7 @@
     "Performing"
    ],
    "age": "18+",
-   "pay": "£250 a",
+   "pay": "£250",
    "closing": "2027-01-18",
    "source": "Casting Callback",
    "url": "https://castingcallback.com/job/26176/sporting-talent-explainer",
@@ -379,7 +345,7 @@
     "Modelling"
    ],
    "age": "Check age",
-   "pay": "£200 a",
+   "pay": "£200",
    "closing": "2027-01-17",
    "source": "Casting Callback",
    "url": "https://castingcallback.com/job/26147/corporate-business-stock-library-shoot",

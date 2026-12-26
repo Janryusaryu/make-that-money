@@ -498,6 +498,32 @@ def dedupe_key(job):
     return re.sub(r'[^a-z0-9]', '', low(job['title']))[:40] + '|' + re.sub(r'[^a-z0-9]', '', low(job['company']))[:20]
 
 
+def sweep_existing(job, today):
+    """Re-validate an already saved job in memory (zero network cost) so filter updates clean old entries too."""
+    if job.get('closing'):
+        if dt.date.fromisoformat(job['closing']) < today:
+            return None
+    elif (today - dt.date.fromisoformat(job['found'])).days > KEEP_DAYS_NO_DATE:
+        return None
+    title_l = low(job.get('title', ''))
+    url_l = low(job.get('url', ''))
+    url_slug = re.sub(r'[-_]+', ' ', url_l)
+    if find(NEVER_SHOW, title_l):
+        return None
+    if find(EDITORIAL, title_l) or find(EDITORIAL, url_slug) or find(EDITORIAL_URL, url_l):
+        return None
+    if find(TRAINING, title_l) and not find(r'\b(audition|casting|paid|hiring|recruiting)\b', title_l):
+        return None
+    if find(MALE_ONLY_TITLE, title_l) and not find(r'\b(mrs\.?\s+claus|elf|elves|female|women|all genders|any gender)\b', title_l):
+        return None
+    if find(ABROAD, title_l):
+        return None
+    if job.get('pay'):
+        job = dict(job)
+        job['pay'] = pay_label(job['pay'])
+    return job
+
+
 # ---------- main ----------
 def main():
     today = dt.date.today()
@@ -569,15 +595,13 @@ def main():
             new_ids.append(job['id'])
             print(f'  + {job["title"][:60]} [{job["region"]}, {job["age"]}, closes {job["closing"] or "n/a"}]')
 
-    # drop closed jobs, and undated ones that are old
+    # drop closed jobs, old undated ones, and any stored entries that fail current filters
     keep = {}
     for j in jobs.values():
-        if j['closing']:
-            if dt.date.fromisoformat(j['closing']) < today:
-                continue
-        elif (today - dt.date.fromisoformat(j['found'])).days > KEEP_DAYS_NO_DATE:
+        cleaned = sweep_existing(j, today)
+        if not cleaned:
             continue
-        keep[j['id']] = j
+        keep[cleaned['id']] = cleaned
 
     out = {
         'updated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
