@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-26T20:15+00:00",
+ "updated": "2026-12-27T20:50+00:00",
  "jobs": [
+  {
+   "id": "9dc2c8bd95a3",
+   "title": "The First Date - Theatre",
+   "company": "",
+   "place": "Greater Manchester, United Kingdom",
+   "region": "uk",
+   "types": [
+    "Dance",
+    "Acting",
+    "Theatre"
+   ],
+   "age": "18+",
+   "pay": "£150.00",
+   "closing": "2027-01-09",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26203/the-first-date-theatre",
+   "found": "2026-12-27",
+   "flags": []
+  },
+  {
+   "id": "07b23043daaa",
+   "title": "Breakfast Food Brand Social Media Content",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Performing"
+   ],
+   "age": "18+",
+   "pay": "£150",
+   "closing": "2027-01-04",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26205/breakfast-food-brand-social-media-content",
+   "found": "2026-12-27",
+   "flags": []
+  },
   {
    "id": "f591421776ca",
    "title": "Social Ad, Physically Fit Talent",
@@ -434,6 +470,9 @@
   "https://castingcallback.com/job/26196/automotive-content-shoot",
   "https://castingcallback.com/job/26197/social-ad-physically-fit-talent",
   "https://castingcallback.com/job/26200/independent-feature-film",
+  "https://castingcallback.com/job/26203/the-first-date-theatre",
+  "https://castingcallback.com/job/26204/rise-build-neet-young-adults-and-careers-in-construction",
+  "https://castingcallback.com/job/26205/breakfast-food-brand-social-media-content",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
@@ -467,6 +506,7 @@
   "https://dancingopportunities.com/casting-two-contemporary-dancers-for-over-water-in-new-york-city/",
   "https://dancingopportunities.com/club-guy-roni-auditions-2027/",
   "https://dancingopportunities.com/contemporary-dance-project-and-butoh-role-with-offtanz-tirol/",
+  "https://dancingopportunities.com/dance-artist-call-horses-wont-follow/",
   "https://dancingopportunities.com/hani-dance-open-call-2027-seeking-dancers-for-replacement-roles/",
   "https://dancingopportunities.com/idea-2027-vii-edition/",
   "https://dancingopportunities.com/international-ballet-audition-in-milan-6-7-february-2027-with-multiple-ballet-directors/",
@@ -482,6 +522,7 @@
   "https://dancingopportunities.com/open-call-female-global-majority-dancer/",
   "https://dancingopportunities.com/open-call-for-4-dancers-for-the-new-production-to-be-kind/",
   "https://dancingopportunities.com/prague-chamber-ballet-is-looking-for-dancers/",
+  "https://dancingopportunities.com/south-chicago-dance-theatre-27-28-main-company-audition-announcement/",
   "https://dancingopportunities.com/staatsballett-karlsruhe-announces-audition-for-the-2027-28-season/",
   "https://dancingopportunities.com/supporting-dancers-for-english-national-ballets-swan-lake-in-the-round-2027/",
   "https://dancingopportunities.com/tanz-company-gervasi-is-looking-for-female-and-male-dancers-2027/",
