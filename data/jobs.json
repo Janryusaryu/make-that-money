@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:42+00:00",
+ "updated": "2026-12-29T22:19+00:00",
  "jobs": [
   {
    "id": "f3c4c2087ff1",
@@ -17,6 +17,23 @@
    "closing": "2027-01-31",
    "source": "Casting Callback",
    "url": "https://castingcallback.com/job/26208/neon-heart-an-original-80s-rock-musical",
+   "found": "2026-12-29",
+   "flags": []
+  },
+  {
+   "id": "d483ff7038f9",
+   "title": "Be Careful What you Wish For",
+   "company": "",
+   "place": "Milton Keynes, United Kingdom",
+   "region": "uk",
+   "types": [
+    "Acting"
+   ],
+   "age": "18+",
+   "pay": "£2,500",
+   "closing": "2027-02-14",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26209/be-careful-what-you-wish-for",
    "found": "2026-12-29",
    "flags": []
   },
@@ -494,6 +511,7 @@
   "https://castingcallback.com/job/26205/breakfast-food-brand-social-media-content",
   "https://castingcallback.com/job/26206/well-known-tech-and-hardware-company-branded-experience",
   "https://castingcallback.com/job/26208/neon-heart-an-original-80s-rock-musical",
+  "https://castingcallback.com/job/26209/be-careful-what-you-wish-for",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
