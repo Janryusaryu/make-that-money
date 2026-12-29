@@ -1,6 +1,25 @@
 {
- "updated": "2026-12-27T20:50+00:00",
+ "updated": "2026-12-29T00:42+00:00",
  "jobs": [
+  {
+   "id": "f3c4c2087ff1",
+   "title": "NEON HEART - An original 80s rock musical",
+   "company": "",
+   "place": "United Kingdom",
+   "region": "uk",
+   "types": [
+    "Acting",
+    "Theatre",
+    "Singing"
+   ],
+   "age": "Check age",
+   "pay": "£75",
+   "closing": "2027-01-31",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26208/neon-heart-an-original-80s-rock-musical",
+   "found": "2026-12-29",
+   "flags": []
+  },
   {
    "id": "9dc2c8bd95a3",
    "title": "The First Date - Theatre",
@@ -473,6 +492,8 @@
   "https://castingcallback.com/job/26203/the-first-date-theatre",
   "https://castingcallback.com/job/26204/rise-build-neet-young-adults-and-careers-in-construction",
   "https://castingcallback.com/job/26205/breakfast-food-brand-social-media-content",
+  "https://castingcallback.com/job/26206/well-known-tech-and-hardware-company-branded-experience",
+  "https://castingcallback.com/job/26208/neon-heart-an-original-80s-rock-musical",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
@@ -481,6 +502,7 @@
   "https://dancingopportunities.com/audition-notice-18-70-years-old-performers/",
   "https://dancingopportunities.com/audition-notice-alberta-ballet-the-national-ballet-of-canada/",
   "https://dancingopportunities.com/audition-notice-alonzo-king-lines-ballet-2027/",
+  "https://dancingopportunities.com/audition-notice-ballet-augsburg-27-28-season/",
   "https://dancingopportunities.com/audition-notice-ballet-cymru/",
   "https://dancingopportunities.com/audition-notice-ballets-jazz-montreal/",
   "https://dancingopportunities.com/audition-notice-ballett-hagen/",
