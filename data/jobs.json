@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-29T22:19+00:00",
+ "updated": "2026-12-30T22:16+00:00",
  "jobs": [
+  {
+   "id": "bfb3d1b9469c",
+   "title": "Commercial - Supermarket Brand",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Acting",
+    "Modelling"
+   ],
+   "age": "Check age",
+   "pay": "Paid",
+   "closing": "2027-01-13",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26210/commercial-supermarket-brand",
+   "found": "2026-12-30",
+   "flags": []
+  },
   {
    "id": "f3c4c2087ff1",
    "title": "NEON HEART - An original 80s rock musical",
@@ -512,6 +530,7 @@
   "https://castingcallback.com/job/26206/well-known-tech-and-hardware-company-branded-experience",
   "https://castingcallback.com/job/26208/neon-heart-an-original-80s-rock-musical",
   "https://castingcallback.com/job/26209/be-careful-what-you-wish-for",
+  "https://castingcallback.com/job/26210/commercial-supermarket-brand",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
@@ -530,6 +549,7 @@
   "https://dancingopportunities.com/audition-notice-danstheater-aya/",
   "https://dancingopportunities.com/audition-notice-divadlo-studio-tanca-dst/",
   "https://dancingopportunities.com/audition-notice-dresden-frankfurt-dance-company/",
+  "https://dancingopportunities.com/audition-notice-gerhart-hauptmann-theater-gorlitz-zittau-season-2027-28/",
   "https://dancingopportunities.com/audition-notice-interno5danza/",
   "https://dancingopportunities.com/audition-notice-ivona/",
   "https://dancingopportunities.com/audition-notice-mordance-company/",
@@ -549,6 +569,7 @@
   "https://dancingopportunities.com/dance-artist-call-horses-wont-follow/",
   "https://dancingopportunities.com/hani-dance-open-call-2027-seeking-dancers-for-replacement-roles/",
   "https://dancingopportunities.com/idea-2027-vii-edition/",
+  "https://dancingopportunities.com/idea-vii-edition/",
   "https://dancingopportunities.com/international-ballet-audition-in-milan-6-7-february-2027-with-multiple-ballet-directors/",
   "https://dancingopportunities.com/international-ballet-audition-masterclass-2027-munich/",
   "https://dancingopportunities.com/international-casting-call-singers-dancers-summer-2027-greece/",
@@ -608,6 +629,7 @@
   "https://jobs.thestage.co.uk/career/32613/warehouse-assistant-greater-london-london",
   "https://jobs.thestage.co.uk/career/32614/head-sound-greater-london-london",
   "https://jobs.thestage.co.uk/career/32618/head-wardrobe-the-hunger-games-on-stage-canary-wharf",
+  "https://jobs.thestage.co.uk/career/32630/tour-guide-city-london-london",
   "https://onedanceuk.org/jobs/artistic-director-2",
   "https://onedanceuk.org/jobs/ballet-teacher-2",
   "https://onedanceuk.org/jobs/chair-of-the-board-of-trustees-1",
