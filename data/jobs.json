@@ -1,6 +1,93 @@
 {
- "updated": "2026-12-30T22:16+00:00",
+ "updated": "2026-12-31T22:01+00:00",
  "jobs": [
+  {
+   "id": "fcea3beff4ba",
+   "title": "UK Fragrance Brand Video Ad Project",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Acting"
+   ],
+   "age": "Check age",
+   "pay": "",
+   "closing": "2027-01-13",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26217/uk-fragrance-brand-video-ad-project",
+   "found": "2026-12-31",
+   "flags": []
+  },
+  {
+   "id": "47d7b0aec72a",
+   "title": "Health Check TVC - Voiceover",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Performing"
+   ],
+   "age": "Check age",
+   "pay": "£500",
+   "closing": "2027-01-30",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26213/health-check-tvc-voiceover",
+   "found": "2026-12-31",
+   "flags": []
+  },
+  {
+   "id": "89b130cef78f",
+   "title": "Gymproluxe UGC Ad: Fit Woman (UK)",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Performing"
+   ],
+   "age": "Check age",
+   "pay": "£170 flat",
+   "closing": "2027-01-30",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26216/gymproluxe-ugc-ad-fit-woman-uk",
+   "found": "2026-12-31",
+   "flags": [
+    "Private address"
+   ]
+  },
+  {
+   "id": "7c8517563748",
+   "title": "Antique Collectibles TVC",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Acting"
+   ],
+   "age": "Check age",
+   "pay": "",
+   "closing": "2027-01-30",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26214/antique-collectibles-tvc",
+   "found": "2026-12-31",
+   "flags": []
+  },
+  {
+   "id": "309dcbeecf36",
+   "title": "'The Weight of Tomorrow'",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Acting"
+   ],
+   "age": "Check age",
+   "pay": "",
+   "closing": "2027-01-29",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26212/the-weight-of-tomorrow",
+   "found": "2026-12-31",
+   "flags": []
+  },
   {
    "id": "bfb3d1b9469c",
    "title": "Commercial - Supermarket Brand",
@@ -531,6 +618,13 @@
   "https://castingcallback.com/job/26208/neon-heart-an-original-80s-rock-musical",
   "https://castingcallback.com/job/26209/be-careful-what-you-wish-for",
   "https://castingcallback.com/job/26210/commercial-supermarket-brand",
+  "https://castingcallback.com/job/26212/the-weight-of-tomorrow",
+  "https://castingcallback.com/job/26213/health-check-tvc-voiceover",
+  "https://castingcallback.com/job/26214/antique-collectibles-tvc",
+  "https://castingcallback.com/job/26215/gymproluxe-ugc-ad-fit-woman-uk",
+  "https://castingcallback.com/job/26216/gymproluxe-ugc-ad-fit-woman-uk",
+  "https://castingcallback.com/job/26217/uk-fragrance-brand-video-ad-project",
+  "https://castingcallback.com/job/26219/replica-die-cast-model-collector-tvc",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
