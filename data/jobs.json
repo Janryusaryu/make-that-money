@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-31T22:01+00:00",
+ "updated": "2027-01-01T22:23+00:00",
  "jobs": [
+  {
+   "id": "128587c4f228",
+   "title": "Paid presenter – short lifestyle commercial",
+   "company": "",
+   "place": "Greater London, United Kingdom",
+   "region": "london-essex",
+   "types": [
+    "Acting"
+   ],
+   "age": "18+",
+   "pay": "£200",
+   "closing": "2027-01-15",
+   "source": "Casting Callback",
+   "url": "https://castingcallback.com/job/26221/paid-presenter-short-lifestyle-commercial",
+   "found": "2027-01-01",
+   "flags": []
+  },
   {
    "id": "fcea3beff4ba",
    "title": "UK Fragrance Brand Video Ad Project",
@@ -322,23 +339,6 @@
    "flags": []
   },
   {
-   "id": "931e31a09c26",
-   "title": "VOICEOVER - Credit Card CTV",
-   "company": "",
-   "place": "Greater London, United Kingdom",
-   "region": "london-essex",
-   "types": [
-    "Acting"
-   ],
-   "age": "Check age",
-   "pay": "£1,500",
-   "closing": "2026-12-31",
-   "source": "Casting Callback",
-   "url": "https://castingcallback.com/job/26168/voiceover-credit-card-ctv",
-   "found": "2026-12-20",
-   "flags": []
-  },
-  {
    "id": "80c8095a0a99",
    "title": "Training Video",
    "company": "",
@@ -495,23 +495,6 @@
    "flags": []
   },
   {
-   "id": "d517cc9cbb06",
-   "title": "DARTING (Web Series)",
-   "company": "",
-   "place": "Greater London, United Kingdom",
-   "region": "london-essex",
-   "types": [
-    "Acting"
-   ],
-   "age": "Check age",
-   "pay": "",
-   "closing": "2026-12-31",
-   "source": "Casting Callback",
-   "url": "https://castingcallback.com/job/26149/darting-web-series",
-   "found": "2026-12-20",
-   "flags": []
-  },
-  {
    "id": "2c4595cedd43",
    "title": "Corporate Business Stock Library Shoot",
    "company": "",
@@ -625,6 +608,8 @@
   "https://castingcallback.com/job/26216/gymproluxe-ugc-ad-fit-woman-uk",
   "https://castingcallback.com/job/26217/uk-fragrance-brand-video-ad-project",
   "https://castingcallback.com/job/26219/replica-die-cast-model-collector-tvc",
+  "https://castingcallback.com/job/26220/behind-the-glitter-theatre",
+  "https://castingcallback.com/job/26221/paid-presenter-short-lifestyle-commercial",
   "https://dancingopportunities.com/2faced-dance-seeks-male-identifying-dance-artists-full-time-and-freelance-opportunities/",
   "https://dancingopportunities.com/aru-dellarte-dance-company-2026-2027-season-audition/",
   "https://dancingopportunities.com/aterballetto-seeks-new-dancers-for-the-2027-2028-season/",
@@ -716,6 +701,9 @@
   "https://jobs.thestage.co.uk/career/32584/theatre-production-accountant-greater-london-london",
   "https://jobs.thestage.co.uk/career/32591/technical-manager-lilian-baylis-studio-events-greater-london-london",
   "https://jobs.thestage.co.uk/career/32599/technician-lighting-sound-lx-city-edinburgh-edinburgh",
+  "https://jobs.thestage.co.uk/career/32600/show-control-technician-shipwide-overseas",
+  "https://jobs.thestage.co.uk/career/32601/automation-operator-overseas",
+  "https://jobs.thestage.co.uk/career/32602/senior-technician-walt-disney-theatre-overseas",
   "https://jobs.thestage.co.uk/career/32603/deputy-head-sound-greater-london-london",
   "https://jobs.thestage.co.uk/career/32604/deputy-head-stage-greater-london-london",
   "https://jobs.thestage.co.uk/career/32606/dresser-john-proctor-is-the-villain-greater-london-london",
